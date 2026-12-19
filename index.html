@@ -622,24 +622,24 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 
 /* ---------- madera ---------- */
 :root{
+  /* madera de las tarjetas de la carta: veta fina, vetas largas, nudos y luz */
+  --wood:
+    linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.46)),
+    repeating-linear-gradient(89.4deg, rgba(0,0,0,.46) 0 1px, rgba(255,205,155,.13) 1px 2px, transparent 2px 7px),
+    repeating-linear-gradient(90.8deg, rgba(0,0,0,.30) 0 2px, transparent 2px 15px),
+    repeating-linear-gradient(90deg, rgba(255,175,105,.14) 0 4px, transparent 4px 23px),
+    radial-gradient(ellipse 70px 16px at 18% 78%, rgba(0,0,0,.55), transparent 70%),
+    radial-gradient(ellipse 46px 12px at 84% 26%, rgba(0,0,0,.45), transparent 72%),
+    linear-gradient(160deg, #7d4a26, #4d2b15 55%, #3a1f0e);
   --grain:
     repeating-linear-gradient(91deg, rgba(0,0,0,.28) 0 1px, rgba(120,72,34,.16) 1px 4px, rgba(255,255,255,.02) 4px 6px, transparent 6px 14px),
     repeating-linear-gradient(89deg, rgba(0,0,0,.12) 0 2px, transparent 2px 10px),
     linear-gradient(180deg, rgba(70,42,20,.55), rgba(26,16,9,.85));
 }
-.card{
-  background:
-    linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),
-    var(--grain),
-    var(--bg-2);
-  background-blend-mode:normal,overlay,normal;
-}
-.info{
-  background:
-    linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),
-    var(--grain),
-    var(--bg-2);
-}
+.card{background:var(--wood);background-size:auto,auto,auto,auto,auto,auto,cover}
+.card:nth-child(3n+2){background-position:-58px 0}
+.card:nth-child(3n+3){background-position:-127px 0}
+.info{background:var(--wood)}
 .sheet{background:linear-gradient(180deg,#1b130d,#0b0907),var(--grain);background-blend-mode:normal,overlay}
 .plank{
   height:16px;margin:0;border-block:1px solid rgba(255,106,26,.14);
@@ -1119,7 +1119,7 @@ if("IntersectionObserver" in window && infoSection){
 }
 
 /* --- auto-actualización: si hay una versión nueva, recarga sola --- */
-const BUILD = "2026-12-05-2";
+const BUILD = "2026-12-05-3";
 let checking = false;
 async function checkBuild(){
   if(checking) return;
