@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0908">
+<link rel="icon" href="img/logo.png" type="image/png">
 <title>Media Naranja · Carta de tragos</title>
 <meta name="description" content="Multiespacio Media Naranja. Carta de tragos, galería de eventos y contacto.">
 <meta property="og:title" content="Media Naranja · Carta de tragos">
@@ -89,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .hero__content{position:relative;z-index:2;text-align:center;max-width:560px}
 .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}
-.logo{width:106px;height:106px;filter:drop-shadow(0 0 18px rgba(255,106,26,.55))}
+.logo{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(255,106,26,.5))}
 .logo .pulse{animation:logoPulse 4.5s ease-in-out infinite;transform-origin:center}
 @keyframes logoPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand__name{
@@ -139,6 +140,7 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
   scroll-margin-top:20px;
 }
 .section__head{max-width:620px;margin-bottom:28px}
+.section__head .eyebrow{display:block}
 .eyebrow{
   display:inline-block;font-size:11px;letter-spacing:.34em;text-transform:uppercase;
   color:var(--neon-2);margin-bottom:12px;font-weight:700;
@@ -466,7 +468,7 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 /* pantallas bajas: todo entra sin taparse */
 @media(max-height:760px){
   .hero{padding-bottom:124px}
-  .logo{width:78px;height:78px}
+  .logo{width:104px;height:104px}
   h1{font-size:clamp(2.2rem,8.6vw,2.9rem)}
   .tagline{font-size:1rem;margin:10px 0 20px}
   .brand{margin-bottom:18px}
@@ -549,23 +551,7 @@ footer .treeline{margin-bottom:-6px}
     <div class="brand">
       <div class="logo-wrap">
       <span class="logo-ring"></span><span class="logo-ring"></span><span class="logo-ring"></span>
-      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Media Naranja">
-        <defs>
-          <radialGradient id="or" cx="38%" cy="32%">
-            <stop offset="0%" stop-color="#ffb173"/>
-            <stop offset="55%" stop-color="#ff7a22"/>
-            <stop offset="100%" stop-color="#d94c05"/>
-          </radialGradient>
-        </defs>
-        <circle class="pulse" cx="50" cy="50" r="30" fill="url(#or)"/>
-        <circle cx="50" cy="50" r="30" fill="none" stroke="#ffd0a8" stroke-opacity=".55" stroke-width="1"/>
-        <g stroke="#c24303" stroke-opacity=".45" stroke-width="1">
-          <line x1="50" y1="20" x2="50" y2="80"/>
-          <line x1="26" y1="35" x2="74" y2="65"/>
-          <line x1="26" y1="65" x2="74" y2="35"/>
-        </g>
-        <path d="M50 50 L50 20 A30 30 0 0 1 76 35 Z" fill="#fff" fill-opacity=".10"/>
-      </svg>
+      <img class="logo" src="img/logo.png" alt="Media Naranja" width="132" height="132" decoding="async">
       </div>
       <span class="brand__name">Multiespacio · San Luis</span>
     </div>
@@ -749,11 +735,9 @@ const DRINKS = [
 
 /* Galería: cambiá el gradiente por url('fotos/archivo.jpg') cuando tengas las fotos */
 const GALLERY = [
-  {cap:"Bodas bajo los árboles", sub:"Primavera", img:"linear-gradient(160deg,#3b2413,#1a0f08 60%,#0b0806)"},
-  {cap:"Cumpleaños de 40",       sub:"Verano",    img:"linear-gradient(160deg,#4a2a12,#20120a 60%,#0b0806)"},
-  {cap:"Eventos de empresa",     sub:"Otoño",     img:"linear-gradient(160deg,#33220f,#171009 60%,#0b0806)"},
-  {cap:"La barra de noche",      sub:"Barra",     img:"linear-gradient(160deg,#5a2c0c,#241208 60%,#0b0806)"},
-  {cap:"Mesa larga al aire libre",sub:"Primavera",img:"linear-gradient(160deg,#2e2415,#16110b 60%,#0b0806)"}
+  {cap:"Salón blanco bajo los árboles", sub:"Bodas",  img:"url('img/salon-blanco.webp')"},
+  {cap:"Baile folclórico",              sub:"Fiesta", img:"url('img/baile-folclorico.webp')"},
+  {cap:"Salón de quinceañera",          sub:"Quince", img:"url('img/salon-quinceanera.webp')"}
 ];
 
 /* ============================================================
