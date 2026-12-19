@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="img/logo.png" type="image/png">
-<title>Media Naranja · Carta de tragos</title>
-<meta name="description" content="Multiespacio Media Naranja. Carta de tragos, galería de eventos y contacto.">
-<meta property="og:title" content="Media Naranja · Carta de tragos">
+<title>Media Naranja · Carta de vinos</title>
+<meta name="description" content="Multiespacio Media Naranja. Carta de vinos, galería de eventos y contacto.">
+<meta property="og:title" content="Media Naranja · Carta de vinos">
 <meta property="og:description" content="Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23ff6a1a'/></svg>">
@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo .pulse{animation:logoPulse 4.5s ease-in-out infinite;transform-origin:center}
 @keyframes logoPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand__name{
-  font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--neon-2);
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--neon-2);white-space:nowrap;
   font-weight:600
 }
 h1{
@@ -228,6 +228,7 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
   background:#141010;
 }
 @media(min-width:760px){.shot{flex-basis:38%}}
+.shot{cursor:pointer}
 .shot__img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s var(--ease)}
 .shot__img::after{
   content:"";position:absolute;inset:0;
@@ -466,13 +467,13 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 @media(max-width:400px){.btn{padding:15px 20px;font-size:1.02rem;gap:7px}.hero__cta{gap:8px}}
 
 /* pantallas bajas: todo entra sin taparse */
-@media(max-height:760px){
+@media(max-height:830px){
   .hero{padding-bottom:124px}
   .logo{width:132px;height:132px}
   h1{font-size:clamp(2.2rem,8.6vw,2.9rem)}
   .tagline{font-size:1rem;margin:10px 0 20px}
   .brand{margin-bottom:18px}
-  .brand__name{font-size:10px;letter-spacing:.36em}
+  .brand__name{font-size:10px;letter-spacing:.3em}
   .hero__cta{gap:9px}
   .btn{padding:14px 20px;font-size:1.02rem;gap:7px}
   .socials{margin-top:18px;gap:12px}
@@ -702,7 +703,7 @@ footer .treeline{margin-bottom:-6px}
 const VENUE = {
   nombre: "Multiespacio Media Naranja",
   whatsapp: "5492664487434",              // ← número real, sin + ni espacios
-  maps: "https://maps.google.com/?q=San+Luis+Argentina", // ← link real del lugar
+  maps: "https://maps.app.goo.gl/5YjGNNYKRno4CaD47?g_st=ac", // ← link real del lugar
   instagram: "https://www.instagram.com/medianaranjacasadete/",
   facebook: "https://www.facebook.com/people/Medianaranjacasadete/100070888639743/",
   tiktok: ""
@@ -867,7 +868,7 @@ $("#sendOrder").addEventListener("click",()=>{
 
 /* --- galería --- */
 $("#rail").innerHTML = GALLERY.map((g,i)=>`
-  <figure class="shot reveal" data-i="${i}" style="transition-delay:${i*70}ms">
+  <figure class="shot reveal" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar foto: ${g.cap}" style="transition-delay:${i*70}ms">
     <div class="shot__img" style="background-image:${g.img}"></div>
     <figcaption class="shot__cap"><span>${g.sub}</span>${g.cap}</figcaption>
   </figure>`).join("");
@@ -878,6 +879,11 @@ $("#rail").addEventListener("click",e=>{
   const g=GALLERY[+f.dataset.i];
   lbImg.style.background=g.img;
   lb.classList.add("open");
+});
+$("#rail").addEventListener("keydown",e=>{
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const f=e.target.closest(".shot"); if(!f) return;
+  e.preventDefault(); f.click();
 });
 $("#lightboxX").addEventListener("click",()=>lb.classList.remove("open"));
 lb.addEventListener("click",e=>{ if(e.target===lb) lb.classList.remove("open"); });
