@@ -335,6 +335,18 @@ footer strong{color:var(--neon-2);font-weight:600}
 .lights .bulb{fill:#ffb066;filter:drop-shadow(0 0 6px #ff6a1a);animation:twinkle 3.4s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.45}45%{opacity:1}}
 
+/* ---------- NAVIDAD (temporal: CONFIG.navidad) ---------- */
+.lights .pine-base{fill:none;stroke:#1f4426;stroke-width:4.5;stroke-linecap:round;opacity:.9}
+.lights .needle{stroke:#2f6b3a;stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.navidad .lights .bulb{animation:twinkle 2.3s ease-in-out infinite}
+.navidad .lights .bulb:nth-of-type(4n+1){fill:#ff5252;filter:drop-shadow(0 0 7px #ff5252)}
+.navidad .lights .bulb:nth-of-type(4n+2){fill:#ffd166;filter:drop-shadow(0 0 7px #ffd166)}
+.navidad .lights .bulb:nth-of-type(4n+3){fill:#59d98e;filter:drop-shadow(0 0 7px #59d98e)}
+.navidad .lights .bulb:nth-of-type(4n+4){fill:#6cb8ff;filter:drop-shadow(0 0 7px #6cb8ff)}
+.xmas-orn{position:absolute;top:0;z-index:1;pointer-events:none;transform-origin:top center;animation:sway 7s ease-in-out infinite}
+.xmas-orn svg{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
 /* ---------- movimiento ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes neonBreath{0%,100%{text-shadow:0 0 22px rgba(255,106,26,.30),0 0 60px rgba(255,106,26,.14)}50%{text-shadow:0 0 34px rgba(255,106,26,.55),0 0 90px rgba(255,106,26,.28)}}
@@ -748,9 +760,12 @@ const fmt = n => "$" + n.toLocaleString("es-AR");
    CONFIGURACIÓN RÁPIDA
    carrito: true  → la gente puede armar el pedido y enviarlo
    carrito: false → solo consulta de precios, sin carrito
+   navidad: true  → guirnalda de pinos, luces de colores y adornos
+   navidad: false → saca toda la decoración y deja el sitio normal
    ============================================================ */
-const CONFIG = { carrito: false };
+const CONFIG = { carrito: false, navidad: true };
 document.documentElement.classList.toggle("no-cart", !CONFIG.carrito);
+document.documentElement.classList.toggle("navidad", !!CONFIG.navidad);
 $("#cartaIntro").textContent = CONFIG.carrito
   ? "Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra."
   : "Nuestra selección de vinos.";
@@ -944,6 +959,24 @@ function garland(){
   svg.setAttribute("viewBox", `0 0 ${W} 130`);
   svg.setAttribute("preserveAspectRatio", "none");
   svg.replaceChildren();
+  if(CONFIG.navidad){
+    const pine = document.createElementNS(NS, "g");
+    const base = document.createElementNS(NS, "path");
+    let bd = "";
+    for(let x=0;x<=W;x+=8){ const y = yAt(x); bd += (x?"L":"M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
+    base.setAttribute("d", bd); base.setAttribute("class", "pine-base");
+    pine.appendChild(base);
+    for(let x=0;x<=W;x+=5){
+      const y = yAt(x), h = 5 + 4*Math.abs(Math.sin(x*0.7));
+      for(let k=-1;k<=1;k++){
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)} l${(k*3.4).toFixed(1)} ${(h*(k?0.8:1.2)).toFixed(1)}`);
+        p.setAttribute("class", "needle");
+        pine.appendChild(p);
+      }
+    }
+    svg.appendChild(pine);
+  }
   const wire = document.createElementNS(NS, "path");
   let d = "";
   for(let i=0;i<=n;i++){ const x = W*i/n, y = yAt(x); d += (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
@@ -961,6 +994,30 @@ function garland(){
 }
 garland();
 addEventListener("resize", ()=>{ clearTimeout(window.__gl); window.__gl = setTimeout(garland, 120); });
+
+/* --- adornos navideños (se van con CONFIG.navidad = false) --- */
+function navidad(){
+  const hero = $("#inicio");
+  if(!CONFIG.navidad || !hero || hero.querySelector(".xmas-orn")) return;
+  const orn = (css, html, delay) => {
+    const d = document.createElement("div");
+    d.className = "xmas-orn";
+    d.setAttribute("aria-hidden", "true");
+    d.style.cssText = css + ";animation-delay:" + delay + "s";
+    d.innerHTML = html;
+    hero.appendChild(d);
+  };
+  const bauble = (len, color) => `<svg width="26" height="${len+26}" viewBox="0 0 26 ${len+26}" aria-hidden="true">
+    <line x1="13" y1="0" x2="13" y2="${len}" stroke="rgba(255,200,140,.45)" stroke-width="1"/>
+    <rect x="10.5" y="${len-3}" width="5" height="5" rx="1.5" fill="#d8c39a"/>
+    <circle cx="13" cy="${len+12}" r="10" fill="${color}"/>
+    <circle cx="9.5" cy="${len+8}" r="3.2" fill="rgba(255,255,255,.5)"/></svg>`;
+  orn("left:4.5%", bauble(52, "#c62828"), 0);
+  orn("left:17%", bauble(26, "#c9a227"), 1.2);
+  orn("right:17%", bauble(30, "#c9a227"), 2.4);
+  orn("right:5%", bauble(78, "#c62828"), 3.1);
+}
+navidad();
 
 const cv=$("#fireflies"), ctx=cv.getContext("2d");
 let W,H,flies=[],raf;
