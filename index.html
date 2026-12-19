@@ -161,6 +161,7 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 .search input:focus{outline:none;border-color:rgba(255,106,26,.55);background:rgba(255,106,26,.06)}
 .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.5}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible;row-gap:8px}}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:0 0 auto;padding:13px 22px;border-radius:999px;border:1px solid var(--line);
@@ -173,6 +174,35 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 }
 
 /* ---------- GRILLA DE TRAGOS ---------- */
+/* selector Bebidas / Platos */
+.menu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.menu-tab{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:17px 10px;border-radius:15px;cursor:pointer;
+  font-family:inherit;font-size:1.16rem;font-weight:700;letter-spacing:.01em;
+  color:var(--cream);background:rgba(255,255,255,.045);border:1px solid var(--line);
+  transition:background .25s,border-color .25s,color .25s,box-shadow .25s,transform .12s;
+}
+.menu-tab svg{width:22px;height:22px;flex:none}
+.menu-tab:active{transform:scale(.98)}
+.menu-tab[aria-selected="true"]{
+  color:#1c1005;border-color:transparent;
+  background:linear-gradient(180deg,#ff9147,#ff6a1a);
+  box-shadow:0 10px 26px rgba(255,106,26,.35);
+}
+.menu-tab[aria-selected="true"] svg{stroke-width:2}
+
+/* grupos de la carta */
+.menu-group + .menu-group{margin-top:30px}
+.group-h{
+  display:flex;align-items:center;gap:12px;margin:0 0 12px;
+  font-family:var(--serif,inherit);font-size:1.16rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--neon-2);
+}
+.group-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,106,26,.45),transparent)}
+.card--promo{border-color:rgba(255,106,26,.55);box-shadow:0 0 0 1px rgba(255,106,26,.18),0 14px 34px rgba(255,106,26,.12)}
+.info-grid{margin-top:34px}
+
 .grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start;padding-top:6px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -603,8 +633,8 @@ footer .treeline{margin-bottom:-6px}
     <p class="tagline">Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.</p>
 
     <div class="hero__cta">
-      <a href="#carta" class="btn btn--neon"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13.2V20M8.4 20h7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="6.6" r="1.7" fill="currentColor"/></svg><span>Ver la carta</span></a>
-      <a href="#galeria" class="btn btn--ghost"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h3.2l1.4-2.2h6.8l1.4 2.2H20a1.6 1.6 0 0 1 1.6 1.6v8.2A1.6 1.6 0 0 1 20 19.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Galería</span></a>
+      <a href="#carta" class="btn btn--neon" data-go="bebidas"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13.2V20M8.4 20h7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="6.6" r="1.7" fill="currentColor"/></svg><span>Carta de bebidas</span></a>
+      <a href="#carta" class="btn btn--ghost" data-go="platos"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.8v8.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Carta de platos</span></a>
     </div>
     <div class="socials" id="socials">
       <a class="soc" data-net="instagram" aria-label="Instagram" target="_blank" rel="noopener">
@@ -631,43 +661,43 @@ footer .treeline{margin-bottom:-6px}
   <!-- ============ CARTA ============ -->
   <section class="section" id="carta">
     <div class="section__head reveal">
-      <span class="eyebrow">Vinos</span>
-      <h2>La carta</h2>
-      <p id="cartaIntro">Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra.</p>
+      <span class="eyebrow">La carta</span>
+      <h2>Bebidas y platos</h2>
+      <p id="cartaIntro">Elegí Bebidas o Platos y buscá lo que quieras. Los precios ya incluyen el servicio de barra.</p>
     </div>
 
     <div class="toolbar">
-      <div class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar trago o ingrediente…" autocomplete="off" aria-label="Buscar en la carta">
+      <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Elegir bebidas o platos">
+        <button type="button" class="menu-tab is-on" role="tab" data-tab="bebidas" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z"/><path d="M12 13.2V20M8.4 20h7.2"/></svg>
+          Bebidas
+        </button>
+        <button type="button" class="menu-tab" role="tab" data-tab="platos" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+          Platos
+        </button>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar bebida…" autocomplete="off" aria-label="Buscar en la carta">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div>
     </div>
 
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No encontramos ese trago. Probá con otra palabra.</p>
+    <div id="menu"></div>
+    <p class="empty" id="empty" hidden>No encontramos eso. Probá con otra palabra.</p>
   </section>
 
   <div class="plank" aria-hidden="true"></div>
 
-  <!-- ============ GALERÍA ============ -->
-  <section class="section" id="galeria">
+  <!-- ============ GALERÍA + INFO ============ -->
+  <section class="section" id="info">
     <div class="section__head reveal">
-      <span class="eyebrow">Noches que ya pasaron</span>
-      <h2>Galería</h2>
+      <span class="eyebrow">El lugar</span>
+      <h2>Galería e info</h2>
       <p>Bodas, cumpleaños y encuentros bajo los árboles.</p>
     </div>
     <div class="rail" id="rail"></div>
-  </section>
-
-  <div class="plank" aria-hidden="true"></div>
-
-  <!-- ============ INFO ============ -->
-  <section class="section" id="info">
-    <div class="section__head reveal">
-      <span class="eyebrow">Antes de venir</span>
-      <h2>Info útil</h2>
-    </div>
     <div class="info-grid">
       <div class="info reveal">
         <h3>Horario</h3>
@@ -691,13 +721,13 @@ footer .treeline{margin-bottom:-6px}
 </footer>
 
 <nav class="tabbar" aria-label="Navegación principal">
-  <a href="#carta" data-tab="carta" aria-current="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l-7 8v6"/><path d="M9 21h6"/></svg>
-    Carta
+  <a href="#carta" data-tab="bebidas" data-go="bebidas" aria-current="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16l-8 9.2L4 4Z"/><path d="M12 13.2V20M8.4 20h7.2"/></svg>
+    Bebidas
   </a>
-  <a href="#galeria" data-tab="galeria">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-2 4 4"/></svg>
-    Galería
+  <a href="#carta" data-tab="platos" data-go="platos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+    Platos
   </a>
   <a href="#info" data-tab="info">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg>
@@ -751,13 +781,36 @@ document.querySelectorAll(".soc").forEach(a=>{
   a.href = url;
 });
 
-/* Tragos: nombre, categoría, descripción, precio y etiqueta opcional.
-   Los precios son de ejemplo: cambialos por los tuyos. */
-const DRINKS = [
-  {n:"Finca Las Moras / 4 Monos Loco", c:"Vinos", p:6500,  d:"Tinto fresco y frutado, ideal para la sobremesa."},
-  {n:"Alma Mora / Elemento",           c:"Vinos", p:9000,  d:"Redondo y elegante, con fruta madura y final suave."},
-  {n:"Latitud 33 / Los Pájaros",       c:"Vinos", p:12000, d:"Intenso y de cuerpo pleno, para carnes y noches largas."}
-];
+/* CARTA — nombre (n), grupo (g), precio (p), descripción (d) y etiqueta (t).
+   El orden de los grupos es el orden en que aparecen acá. */
+const MENU = {
+  bebidas: [
+    {g:"Promos", n:"Promo Fernet + Coca", p:45000, t:"Promo", d:"Botella de fernet, Coca de 2,1/4, hielo y vaso."},
+    {g:"Soda y agua", n:"Soda", p:2500, d:"Botella de soda bien fría."},
+    {g:"Soda y agua", n:"Agua", p:2000, d:"Agua mineral."},
+    {g:"Tragos", n:"Vaso de Gancia", p:7000, d:"Gancia con hielo."},
+    {g:"Tragos", n:"Vaso de Fernet", p:8000, d:"Fernet con Coca."},
+    {g:"Tragos", n:"Vaso de Campari", p:9000, d:"Campari con hielo."},
+    {g:"Tragos", n:"Sky (botella)", p:13000, d:"Vodka Sky."},
+    {g:"Vinos", n:"Vino Dulce El Dilema", p:8000, d:"Dulce, para el final de la noche."},
+    {g:"Vinos", n:"Vino Cosecha Tardía", p:8500, d:"Blanco dulce y aromático."},
+    {g:"Vinos", n:"Vino Dada", p:9000, d:"Tinto joven y frutado."},
+    {g:"Espumantes y sidra", n:"Sidra", p:5000, d:"Para el brindis."},
+    {g:"Espumantes y sidra", n:"Champán Chandon", p:9000, d:"Brut."},
+    {g:"Cervezas", n:"Corona lata 475 ml", p:4000},
+    {g:"Cervezas", n:"Quilmes lata 475 ml", p:3500},
+    {g:"Cervezas", n:"Quilmes lata 700 ml", p:7000},
+    {g:"Cervezas", n:"Andes / Quilmes botella", p:5000},
+    {g:"Gaseosas", n:"Gaseosa 1,25 L", p:5000, d:"Coca, Fanta o Sprite."}
+  ],
+  platos: [
+    {g:"Promos", n:"Promo Hornito Asado", p:38000, t:"Promo", d:"Para 4 personas, con ensalada rusa o verdeo."},
+    {g:"Comidas", n:"Docena de empanadas de carne", p:12000, d:"Fritas."},
+    {g:"Comidas", n:"Carne a la olla", p:19000, d:"Porción con guarnición de papas."},
+    {g:"Comidas", n:"Asado", p:20000, d:"Porción con ensalada rusa o verdeo."}
+  ]
+};
+const ALL = [...MENU.bebidas, ...MENU.platos];
 
 /* Galería: cambiá el gradiente por url('fotos/archivo.jpg') cuando tengas las fotos */
 const GALLERY = [
@@ -786,55 +839,81 @@ const CONFIG = { carrito: false, navidad: true };
 document.documentElement.classList.toggle("no-cart", !CONFIG.carrito);
 document.documentElement.classList.toggle("navidad", !!CONFIG.navidad);
 $("#cartaIntro").textContent = CONFIG.carrito
-  ? "Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra."
-  : "Nuestra selección de vinos.";
+  ? "Elegí Bebidas o Platos, tocá el + y enviá el pedido a la barra. Los precios incluyen servicio de barra."
+  : "Elegí Bebidas o Platos y buscá lo que quieras. Los precios ya incluyen el servicio de barra.";
 
 /* --- carrito --- */
 let io;
 const CART = new Map(CONFIG.carrito ? JSON.parse(localStorage.getItem("mn_cart")||"[]") : []);
 const saveCart = () => localStorage.setItem("mn_cart", JSON.stringify([...CART]));
 
-/* --- render carta --- */
-const cats = ["Todos", ...new Set(DRINKS.map(d=>d.c))];
-const singleCat = cats.length <= 2;
-if(singleCat) $("#chips").hidden = true;
-/* el buscador aparece solo cuando la carta crece (10 o más tragos) */
-const fewDrinks = DRINKS.length < 10;
-if(fewDrinks) document.querySelector(".search").hidden = true;
-if(singleCat && fewDrinks) document.querySelector(".toolbar").hidden = true;
-$("#chips").innerHTML = cats.map((c,i)=>
-  `<button class="chip" data-cat="${c}" aria-pressed="${i===0}">${c}</button>`).join("");
+/* --- carta: selector bebidas / platos --- */
+let menuTab = "bebidas", activeCat = "Todos", query = "";
 
-let activeCat = "Todos", query = "";
+const paintNav = name => $$(".tabbar a").forEach(a=>
+  a.setAttribute("aria-current", a.dataset.tab===name));
+
+function renderChips(){
+  const cats = ["Todos", ...new Set(MENU[menuTab].map(d=>d.g))];
+  if(!cats.includes(activeCat)) activeCat = "Todos";
+  $("#chips").innerHTML = cats.map(c=>
+    `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===activeCat}">${c}</button>`).join("");
+}
+
+function cardHTML(d, i){
+  return `<article class="card reveal${d.t?" card--promo":""}" style="transition-delay:${Math.min(i*35,210)}ms">
+    <div class="card__top">
+      <div><h3>${d.n}</h3></div>
+      <span class="price">${fmt(d.p)}</span>
+    </div>
+    ${d.d?`<p>${d.d}</p>`:""}
+    ${d.t||CONFIG.carrito?`<div class="card__foot">
+      ${d.t?`<span class="tag">${d.t}</span>`:`<span></span>`}
+      ${CONFIG.carrito?`<button class="add" data-add="${d.n}" aria-label="Agregar ${d.n} al pedido">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </button>`:""}
+    </div>`:""}
+  </article>`;
+}
 
 function render(){
-  const list = DRINKS.filter(d=>{
-    const okCat = activeCat==="Todos" || d.c===activeCat;
-    const q = query.trim().toLowerCase();
-    const okQ = !q || (d.n+" "+d.d+" "+d.c).toLowerCase().includes(q);
+  const q = query.trim().toLowerCase();
+  const list = MENU[menuTab].filter(d=>{
+    const okCat = activeCat==="Todos" || d.g===activeCat;
+    const okQ = !q || (d.n+" "+(d.d||"")+" "+d.g).toLowerCase().includes(q);
     return okCat && okQ;
   });
-  $("#grid").innerHTML = list.map((d,i)=>`
-    <article class="card reveal" style="transition-delay:${Math.min(i*40,240)}ms">
-      <div class="card__top">
-        <div>
-          ${singleCat ? "" : `<span class="card__cat">${d.c}</span>`}
-          <h3>${d.n}</h3>
-        </div>
-        <span class="price">${fmt(d.p)}</span>
-      </div>
-      <p>${d.d}</p>
-      <div class="card__foot">
-        ${d.t?`<span class="tag">${d.t}</span>`:`<span></span>`}
-        ${CONFIG.carrito ? `<button class="add" data-add="${d.n}" aria-label="Agregar ${d.n} al pedido">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-        </button>` : ""}
-      </div>
-    </article>`).join("");
+  const groups = new Map();
+  list.forEach(d=>{ if(!groups.has(d.g)) groups.set(d.g,[]); groups.get(d.g).push(d); });
+  $("#menu").innerHTML = [...groups].map(([g,items])=>
+    `<div class="menu-group">
+      <h3 class="group-h">${g}</h3>
+      <div class="grid">${items.map(cardHTML).join("")}</div>
+    </div>`).join("");
   $("#empty").hidden = list.length>0;
   observe();
 }
-render();
+
+function setTab(name, goToSection){
+  menuTab = name; activeCat = "Todos"; query = "";
+  $("#q").value = "";
+  $("#q").placeholder = name==="bebidas" ? "Buscar bebida…" : "Buscar plato…";
+  $$(".menu-tab").forEach(b=>{
+    const on = b.dataset.tab===name;
+    b.setAttribute("aria-selected", on);
+    b.classList.toggle("is-on", on);
+  });
+  renderChips(); render(); paintNav(name);
+  if(goToSection) $("#carta").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+$("#menuTabs").addEventListener("click", e=>{
+  const b = e.target.closest(".menu-tab"); if(!b) return;
+  setTab(b.dataset.tab);
+});
+$$("[data-go]").forEach(a=>a.addEventListener("click", e=>{
+  e.preventDefault(); setTab(a.dataset.go, true);
+}));
 
 $("#chips").addEventListener("click", e=>{
   const b = e.target.closest(".chip"); if(!b) return;
@@ -843,6 +922,8 @@ $("#chips").addEventListener("click", e=>{
   render();
 });
 $("#q").addEventListener("input", e=>{ query = e.target.value; render(); });
+
+setTab("bebidas");
 
 /* --- agregar al carrito --- */
 document.addEventListener("click", e=>{
@@ -856,13 +937,13 @@ document.addEventListener("click", e=>{
 
 function paintCart(){
   const items=[...CART.entries()];
-  const total = items.reduce((s,[n,q])=>s+q*DRINKS.find(d=>d.n===n).p,0);
+  const total = items.reduce((s,[n,q])=>s+q*ALL.find(d=>d.n===n).p,0);
   const count = items.reduce((s,[,q])=>s+q,0);
   $("#cartCount").textContent = count;
   $("#cartFab").classList.toggle("show", count>0);
   $("#cartTotal").textContent = fmt(total);
   $("#cartLines").innerHTML = items.length ? items.map(([n,q])=>{
-    const d = DRINKS.find(x=>x.n===n);
+    const d = ALL.find(x=>x.n===n);
     return `<div class="line">
       <div><div>${n}</div><div class="line__meta">${fmt(d.p)} c/u</div></div>
       <div class="qty">
@@ -894,7 +975,7 @@ $("#sendOrder").addEventListener("click",()=>{
   const items=[...CART.entries()];
   if(!items.length) return;
   const mesa = $("#mesa").value.trim() || "sin especificar";
-  const total = items.reduce((s,[n,q])=>s+q*DRINKS.find(d=>d.n===n).p,0);
+  const total = items.reduce((s,[n,q])=>s+q*ALL.find(d=>d.n===n).p,0);
   const cuerpo = items.map(([n,q])=>`• ${q}× ${n}`).join("\n");
   const txt = `Hola! Pedido desde la carta QR.\nMesa: ${mesa}\n\n${cuerpo}\n\nTotal estimado: ${fmt(total)}`;
   window.open(`https://wa.me/${VENUE.whatsapp}?text=${encodeURIComponent(txt)}`,"_blank");
@@ -937,14 +1018,12 @@ function observe(){
 observe();
 
 /* --- tabs activos --- */
-const sections = ["carta","galeria","info"].map(id=>document.getElementById(id));
-const tabs = $$(".tabbar a");
+const sections = ["carta","info"].map(id=>document.getElementById(id));
 if("IntersectionObserver" in window){
   const so = new IntersectionObserver(es=>{
     es.forEach(en=>{
-      if(en.isIntersecting){
-        tabs.forEach(t=>t.setAttribute("aria-current", t.dataset.tab===en.target.id));
-      }
+      if(!en.isIntersecting) return;
+      paintNav(en.target.id==="info" ? "info" : menuTab);
     });
   },{threshold:.35});
   sections.forEach(s=>so.observe(s));
