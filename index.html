@@ -78,8 +78,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     radial-gradient(60% 40% at 12% 8%,rgba(120,60,20,.35),rgba(120,60,20,0) 70%),
     linear-gradient(180deg,#080706 0%,#0d0a08 45%,#1a1109 100%);
 }
-.trees{position:absolute;bottom:0;left:0;width:100%;z-index:-2;pointer-events:none}
-.trees--far{opacity:.55;filter:blur(.4px)}
+.fence{position:absolute;left:0;right:0;bottom:calc(6.9vh + env(safe-area-inset-bottom,0px));height:clamp(76px,13vh,128px);z-index:-1;pointer-events:none;filter:drop-shadow(0 -1px 9px rgba(255,106,26,.22))}
+.fence svg{width:100%;height:100%;display:block}
+.trees{position:absolute;bottom:0;left:0;width:100%;z-index:-2;pointer-events:none;
+  background-repeat:repeat-x;background-position:bottom center;background-size:auto 100%}
+.trees--far{height:clamp(110px,17vh,215px);opacity:.7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%231a1209%22%3E%3Crect%20y%3D%22197%22%20width%3D%22900%22%20height%3D%2245%22%20fill%3D%22%231a1209%22%2F%3E%3Crect%20x%3D%2256.4%22%20y%3D%22183.8%22%20width%3D%227%22%20height%3D%2219.2%22%2F%3E%3Ccircle%20cx%3D%2259.9%22%20cy%3D%22171.4%22%20r%3D%2223.0%22%2F%3E%3Ccircle%20cx%3D%2244.7%22%20cy%3D%22177.2%22%20r%3D%2216.6%22%2F%3E%3Ccircle%20cx%3D%2275.1%22%20cy%3D%22177.2%22%20r%3D%2216.6%22%2F%3E%3Ccircle%20cx%3D%2259.9%22%20cy%3D%22160.6%22%20r%3D%2214.3%22%2F%3E%3Crect%20x%3D%2288.4%22%20y%3D%22182.7%22%20width%3D%226%22%20height%3D%2220.3%22%2F%3E%3Cellipse%20cx%3D%2291.4%22%20cy%3D%22170.1%22%20rx%3D%228.3%22%20ry%3D%2218.8%22%2F%3E%3Cpath%20d%3D%22M140.6%20137.2%20C151.0%20164.1%20149.6%20191.0%20140.6%20197%20C131.5%20191.0%20130.1%20164.1%20140.6%20137.2%20Z%22%2F%3E%3Crect%20x%3D%22175.4%22%20y%3D%22179.1%22%20width%3D%226%22%20height%3D%2223.9%22%2F%3E%3Cpath%20d%3D%22M167.3%20197.0%20L178.4%20164.5%20L189.6%20197.0%20Z%22%2F%3E%3Cpath%20d%3D%22M170.6%20180.2%20L178.4%20151.0%20L186.2%20180.2%20Z%22%2F%3E%3Cpath%20d%3D%22M173.8%20165.6%20L178.4%20141.0%20L183.1%20165.6%20Z%22%2F%3E%3Ccircle%20cx%3D%22235.8%22%20cy%3D%22193.0%22%20r%3D%224.8%22%2F%3E%3Ccircle%20cx%3D%22245.1%22%20cy%3D%22193.0%22%20r%3D%224.8%22%2F%3E%3Ccircle%20cx%3D%22240.4%22%20cy%3D%22190.4%22%20r%3D%226.1%22%2F%3E%3Crect%20x%3D%22288.6%22%20y%3D%22180.3%22%20width%3D%227%22%20height%3D%2222.7%22%2F%3E%3Ccircle%20cx%3D%22292.1%22%20cy%3D%22164.7%22%20r%3D%2221.9%22%2F%3E%3Ccircle%20cx%3D%22277.7%22%20cy%3D%22172.0%22%20r%3D%2215.7%22%2F%3E%3Ccircle%20cx%3D%22306.6%22%20cy%3D%22172.0%22%20r%3D%2215.7%22%2F%3E%3Ccircle%20cx%3D%22292.1%22%20cy%3D%22151.2%22%20r%3D%2213.6%22%2F%3E%3Crect%20x%3D%22320.6%22%20y%3D%22180.4%22%20width%3D%226%22%20height%3D%2222.6%22%2F%3E%3Cpath%20d%3D%22M308.7%20197.0%20L323.6%20166.9%20L338.6%20197.0%20Z%22%2F%3E%3Cpath%20d%3D%22M313.2%20181.4%20L323.6%20154.4%20L334.1%20181.4%20Z%22%2F%3E%3Cpath%20d%3D%22M317.4%20167.9%20L323.6%20145.1%20L329.9%20167.9%20Z%22%2F%3E%3Crect%20x%3D%22371.8%22%20y%3D%22181.2%22%20width%3D%227%22%20height%3D%2221.8%22%2F%3E%3Ccircle%20cx%3D%22375.3%22%20cy%3D%22166.4%22%20r%3D%2228.7%22%2F%3E%3Ccircle%20cx%3D%22356.3%22%20cy%3D%22173.3%22%20r%3D%2220.7%22%2F%3E%3Ccircle%20cx%3D%22394.2%22%20cy%3D%22173.3%22%20r%3D%2220.7%22%2F%3E%3Ccircle%20cx%3D%22375.3%22%20cy%3D%22153.5%22%20r%3D%2217.8%22%2F%3E%3Ccircle%20cx%3D%22422.3%22%20cy%3D%22191.7%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%22434.5%22%20cy%3D%22191.7%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%22428.4%22%20cy%3D%22188.4%22%20r%3D%228.0%22%2F%3E%3Crect%20x%3D%22478.8%22%20y%3D%22177.7%22%20width%3D%226%22%20height%3D%2225.3%22%2F%3E%3Cpath%20d%3D%22M469.9%20197.0%20L481.8%20161.9%20L493.8%20197.0%20Z%22%2F%3E%3Cpath%20d%3D%22M473.5%20178.9%20L481.8%20147.4%20L490.2%20178.9%20Z%22%2F%3E%3Cpath%20d%3D%22M476.8%20163.1%20L481.8%20136.5%20L486.9%20163.1%20Z%22%2F%3E%3Crect%20x%3D%22509.1%22%20y%3D%22177.4%22%20width%3D%226%22%20height%3D%2225.6%22%2F%3E%3Cellipse%20cx%3D%22512.1%22%20cy%3D%22160.2%22%20rx%3D%229.4%22%20ry%3D%2225.8%22%2F%3E%3Crect%20x%3D%22567.2%22%20y%3D%22183.0%22%20width%3D%227%22%20height%3D%2220.0%22%2F%3E%3Ccircle%20cx%3D%22570.7%22%20cy%3D%22169.8%22%20r%3D%2220.7%22%2F%3E%3Ccircle%20cx%3D%22557.0%22%20cy%3D%22176.0%22%20r%3D%2214.9%22%2F%3E%3Ccircle%20cx%3D%22584.4%22%20cy%3D%22176.0%22%20r%3D%2214.9%22%2F%3E%3Ccircle%20cx%3D%22570.7%22%20cy%3D%22158.4%22%20r%3D%2212.9%22%2F%3E%3Crect%20x%3D%22606.0%22%20y%3D%22181.2%22%20width%3D%227%22%20height%3D%2221.8%22%2F%3E%3Ccircle%20cx%3D%22609.5%22%20cy%3D%22166.4%22%20r%3D%2225.4%22%2F%3E%3Ccircle%20cx%3D%22592.7%22%20cy%3D%22173.3%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22626.3%22%20cy%3D%22173.3%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22609.5%22%20cy%3D%22153.5%22%20r%3D%2215.8%22%2F%3E%3Crect%20x%3D%22649.2%22%20y%3D%22178.6%22%20width%3D%226%22%20height%3D%2224.4%22%2F%3E%3Cellipse%20cx%3D%22652.2%22%20cy%3D%22162.6%22%20rx%3D%2210.7%22%20ry%3D%2224.1%22%2F%3E%3Cpath%20d%3D%22M709.3%20148.3%20C716.6%20170.2%20715.6%20192.1%20709.3%20197%20C702.9%20192.1%20701.9%20170.2%20709.3%20148.3%20Z%22%2F%3E%3Crect%20x%3D%22762.8%22%20y%3D%22176.2%22%20width%3D%226%22%20height%3D%2226.8%22%2F%3E%3Cpath%20d%3D%22M752.3%20197.0%20L765.8%20159.2%20L779.4%20197.0%20Z%22%2F%3E%3Cpath%20d%3D%22M756.3%20177.5%20L765.8%20143.6%20L775.3%20177.5%20Z%22%2F%3E%3Cpath%20d%3D%22M760.1%20160.5%20L765.8%20131.9%20L771.5%20160.5%20Z%22%2F%3E%3Cpath%20d%3D%22M800.5%20128.1%20C809.7%20159.1%20808.4%20190.1%20800.5%20197%20C792.5%20190.1%20791.2%20159.1%20800.5%20128.1%20Z%22%2F%3E%3Cpath%20d%3D%22M865.1%20142.5%20C872.1%20167.0%20871.2%20191.5%20865.1%20197%20C859.0%20191.5%20858.1%20167.0%20865.1%20142.5%20Z%22%2F%3E%3Cpath%20d%3D%22M566.2%20197%20l-2.9%20-13.4%20l2.4%2013.4%20z%22%2F%3E%3Cpath%20d%3D%22M570.0%20197%20l4.8%20-18.2%20l-1.4%2018.2%20z%22%2F%3E%3Cpath%20d%3D%22M560.5%20197%20l-4.8%20-10.5%20l6.7%2010.5%20z%22%2F%3E%3Cpath%20d%3D%22M150.4%20197%20l-2.7%20-12.5%20l2.2%2012.5%20z%22%2F%3E%3Cpath%20d%3D%22M153.9%20197%20l4.5%20-16.9%20l-1.3%2016.9%20z%22%2F%3E%3Cpath%20d%3D%22M145.0%20197%20l-4.5%20-9.8%20l6.2%209.8%20z%22%2F%3E%3Cpath%20d%3D%22M17.3%20197%20l-2.7%20-12.4%20l2.2%2012.4%20z%22%2F%3E%3Cpath%20d%3D%22M20.9%20197%20l4.4%20-16.9%20l-1.3%2016.9%20z%22%2F%3E%3Cpath%20d%3D%22M12.0%20197%20l-4.4%20-9.8%20l6.2%209.8%20z%22%2F%3E%3Cpath%20d%3D%22M663.6%20197%20l-2.5%20-11.5%20l2.1%2011.5%20z%22%2F%3E%3Cpath%20d%3D%22M666.9%20197%20l4.1%20-15.6%20l-1.2%2015.6%20z%22%2F%3E%3Cpath%20d%3D%22M658.7%20197%20l-4.1%20-9.1%20l5.8%209.1%20z%22%2F%3E%3Cpath%20d%3D%22M844.8%20197%20l-2.9%20-13.7%20l2.4%2013.7%20z%22%2F%3E%3Cpath%20d%3D%22M848.8%20197%20l4.9%20-18.6%20l-1.5%2018.6%20z%22%2F%3E%3Cpath%20d%3D%22M839.0%20197%20l-4.9%20-10.8%20l6.8%2010.8%20z%22%2F%3E%3Cpath%20d%3D%22M88.4%20197%20l-2.4%20-11.3%20l2.0%2011.3%20z%22%2F%3E%3Cpath%20d%3D%22M91.6%20197%20l4.0%20-15.3%20l-1.2%2015.3%20z%22%2F%3E%3Cpath%20d%3D%22M83.6%20197%20l-4.0%20-8.9%20l5.6%208.9%20z%22%2F%3E%3Cpath%20d%3D%22M705.9%20197%20l-3.0%20-13.9%20l2.5%2013.9%20z%22%2F%3E%3Cpath%20d%3D%22M709.9%20197%20l5.0%20-18.9%20l-1.5%2018.9%20z%22%2F%3E%3Cpath%20d%3D%22M700.0%20197%20l-5.0%20-11.0%20l7.0%2011.0%20z%22%2F%3E%3Cpath%20d%3D%22M38.9%20197%20l-2.7%20-12.7%20l2.3%2012.7%20z%22%2F%3E%3Cpath%20d%3D%22M42.5%20197%20l4.5%20-17.2%20l-1.4%2017.2%20z%22%2F%3E%3Cpath%20d%3D%22M33.4%20197%20l-4.5%20-10.0%20l6.3%2010.0%20z%22%2F%3E%3Cpath%20d%3D%22M492.9%20197%20l-3.3%20-15.4%20l2.8%2015.4%20z%22%2F%3E%3Cpath%20d%3D%22M497.3%20197%20l5.5%20-20.9%20l-1.7%2020.9%20z%22%2F%3E%3Cpath%20d%3D%22M486.3%20197%20l-5.5%20-12.1%20l7.7%2012.1%20z%22%2F%3E%3Cpath%20d%3D%22M413.6%20197%20l-2.8%20-12.9%20l2.3%2012.9%20z%22%2F%3E%3Cpath%20d%3D%22M417.3%20197%20l4.6%20-17.4%20l-1.4%2017.4%20z%22%2F%3E%3Cpath%20d%3D%22M408.1%20197%20l-4.6%20-10.1%20l6.4%2010.1%20z%22%2F%3E%3Cpath%20d%3D%22M87.4%20197%20l-3.1%20-14.3%20l2.6%2014.3%20z%22%2F%3E%3Cpath%20d%3D%22M91.5%20197%20l5.1%20-19.4%20l-1.5%2019.4%20z%22%2F%3E%3Cpath%20d%3D%22M81.3%20197%20l-5.1%20-11.2%20l7.2%2011.2%20z%22%2F%3E%3Cpath%20d%3D%22M582.8%20197%20l-3.2%20-15.1%20l2.7%2015.1%20z%22%2F%3E%3Cpath%20d%3D%22M587.1%20197%20l5.4%20-20.4%20l-1.6%2020.4%20z%22%2F%3E%3Cpath%20d%3D%22M576.3%20197%20l-5.4%20-11.8%20l7.5%2011.8%20z%22%2F%3E%3Cpath%20d%3D%22M501.5%20197%20l-2.7%20-12.5%20l2.2%2012.5%20z%22%2F%3E%3Cpath%20d%3D%22M505.1%20197%20l4.5%20-17.0%20l-1.3%2017.0%20z%22%2F%3E%3Cpath%20d%3D%22M496.1%20197%20l-4.5%20-9.9%20l6.3%209.9%20z%22%2F%3E%3Cpath%20d%3D%22M94.8%20197%20l-2.6%20-12.1%20l2.2%2012.1%20z%22%2F%3E%3Cpath%20d%3D%22M98.3%20197%20l4.3%20-16.5%20l-1.3%2016.5%20z%22%2F%3E%3Cpath%20d%3D%22M89.6%20197%20l-4.3%20-9.5%20l6.1%209.5%20z%22%2F%3E%3Cpath%20d%3D%22M16.5%20197%20l-3.3%20-15.5%20l2.8%2015.5%20z%22%2F%3E%3Cpath%20d%3D%22M20.9%20197%20l5.5%20-21.0%20l-1.7%2021.0%20z%22%2F%3E%3Cpath%20d%3D%22M9.8%20197%20l-5.5%20-12.2%20l7.7%2012.2%20z%22%2F%3E%3Cpath%20d%3D%22M589.1%20197%20l-2.9%20-13.5%20l2.4%2013.5%20z%22%2F%3E%3Cpath%20d%3D%22M592.9%20197%20l4.8%20-18.3%20l-1.4%2018.3%20z%22%2F%3E%3Cpath%20d%3D%22M583.3%20197%20l-4.8%20-10.6%20l6.8%2010.6%20z%22%2F%3E%3Cpath%20d%3D%22M152.6%20197%20l-3.1%20-14.7%20l2.6%2014.7%20z%22%2F%3E%3Cpath%20d%3D%22M156.8%20197%20l5.2%20-19.9%20l-1.6%2019.9%20z%22%2F%3E%3Cpath%20d%3D%22M146.3%20197%20l-5.2%20-11.5%20l7.3%2011.5%20z%22%2F%3E%3Cpath%20d%3D%22M725.7%20197%20l-2.5%20-11.6%20l2.1%2011.6%20z%22%2F%3E%3Cpath%20d%3D%22M729.0%20197%20l4.1%20-15.7%20l-1.2%2015.7%20z%22%2F%3E%3Cpath%20d%3D%22M720.7%20197%20l-4.1%20-9.1%20l5.8%209.1%20z%22%2F%3E%3Cpath%20d%3D%22M859.0%20197%20l-3.5%20-16.2%20l2.9%2016.2%20z%22%2F%3E%3Cpath%20d%3D%22M863.7%20197%20l5.8%20-22.0%20l-1.7%2022.0%20z%22%2F%3E%3Cpath%20d%3D%22M852.1%20197%20l-5.8%20-12.7%20l8.1%2012.7%20z%22%2F%3E%3Cpath%20d%3D%22M668.2%20197%20l-3.1%20-14.3%20l2.5%2014.3%20z%22%2F%3E%3Cpath%20d%3D%22M672.3%20197%20l5.1%20-19.3%20l-1.5%2019.3%20z%22%2F%3E%3Cpath%20d%3D%22M662.1%20197%20l-5.1%20-11.2%20l7.1%2011.2%20z%22%2F%3E%3Cpath%20d%3D%22M383.5%20197%20l-2.8%20-12.9%20l2.3%2012.9%20z%22%2F%3E%3Cpath%20d%3D%22M387.2%20197%20l4.6%20-17.5%20l-1.4%2017.5%20z%22%2F%3E%3Cpath%20d%3D%22M378.0%20197%20l-4.6%20-10.1%20l6.4%2010.1%20z%22%2F%3E%3Cpath%20d%3D%22M770.1%20197%20l-3.1%20-14.6%20l2.6%2014.6%20z%22%2F%3E%3Cpath%20d%3D%22M774.3%20197%20l5.2%20-19.8%20l-1.6%2019.8%20z%22%2F%3E%3Cpath%20d%3D%22M763.8%20197%20l-5.2%20-11.5%20l7.3%2011.5%20z%22%2F%3E%3Cpath%20d%3D%22M51.7%20197%20l-2.7%20-12.8%20l2.3%2012.8%20z%22%2F%3E%3Cpath%20d%3D%22M55.4%20197%20l4.6%20-17.4%20l-1.4%2017.4%20z%22%2F%3E%3Cpath%20d%3D%22M46.3%20197%20l-4.6%20-10.1%20l6.4%2010.1%20z%22%2F%3E%3Cpath%20d%3D%22M28.5%20197%20l-2.6%20-12.0%20l2.1%2012.0%20z%22%2F%3E%3Cpath%20d%3D%22M31.9%20197%20l4.3%20-16.3%20l-1.3%2016.3%20z%22%2F%3E%3Cpath%20d%3D%22M23.3%20197%20l-4.3%20-9.4%20l6.0%209.4%20z%22%2F%3E%3Cpath%20d%3D%22M862.9%20197%20l-3.3%20-15.3%20l2.7%2015.3%20z%22%2F%3E%3Cpath%20d%3D%22M867.2%20197%20l5.5%20-20.7%20l-1.6%2020.7%20z%22%2F%3E%3Cpath%20d%3D%22M856.3%20197%20l-5.5%20-12.0%20l7.6%2012.0%20z%22%2F%3E%3Cpath%20d%3D%22M388.2%20197%20l-2.6%20-12.1%20l2.2%2012.1%20z%22%2F%3E%3Cpath%20d%3D%22M391.7%20197%20l4.3%20-16.5%20l-1.3%2016.5%20z%22%2F%3E%3Cpath%20d%3D%22M383.0%20197%20l-4.3%20-9.5%20l6.1%209.5%20z%22%2F%3E%3Cpath%20d%3D%22M592.6%20197%20l-2.8%20-13.1%20l2.3%2013.1%20z%22%2F%3E%3Cpath%20d%3D%22M596.4%20197%20l4.7%20-17.8%20l-1.4%2017.8%20z%22%2F%3E%3Cpath%20d%3D%22M587.0%20197%20l-4.7%20-10.3%20l6.5%2010.3%20z%22%2F%3E%3Cpath%20d%3D%22M617.4%20197%20l-2.5%20-11.8%20l2.1%2011.8%20z%22%2F%3E%3Cpath%20d%3D%22M620.8%20197%20l4.2%20-16.1%20l-1.3%2016.1%20z%22%2F%3E%3Cpath%20d%3D%22M612.4%20197%20l-4.2%20-9.3%20l5.9%209.3%20z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.trees--near{height:clamp(190px,30vh,340px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%230b0806%22%3E%3Crect%20y%3D%22186%22%20width%3D%22900%22%20height%3D%2256%22%20fill%3D%22%230b0806%22%2F%3E%3Crect%20x%3D%2258.2%22%20y%3D%22148.2%22%20width%3D%227%22%20height%3D%2243.8%22%2F%3E%3Ccircle%20cx%3D%2261.7%22%20cy%3D%22112.7%22%20r%3D%2227.9%22%2F%3E%3Ccircle%20cx%3D%2243.3%22%20cy%3D%22129.2%22%20r%3D%2220.1%22%2F%3E%3Ccircle%20cx%3D%2280.1%22%20cy%3D%22129.2%22%20r%3D%2220.1%22%2F%3E%3Ccircle%20cx%3D%2261.7%22%20cy%3D%2281.9%22%20r%3D%2217.3%22%2F%3E%3Crect%20x%3D%22146.6%22%20y%3D%22152.4%22%20width%3D%226%22%20height%3D%2239.6%22%2F%3E%3Cellipse%20cx%3D%22149.6%22%20cy%3D%22123.0%22%20rx%3D%2210.5%22%20ry%3D%2244.1%22%2F%3E%3Ccircle%20cx%3D%22207.9%22%20cy%3D%22180.6%22%20r%3D%226.4%22%2F%3E%3Ccircle%20cx%3D%22220.4%22%20cy%3D%22180.6%22%20r%3D%226.4%22%2F%3E%3Ccircle%20cx%3D%22214.2%22%20cy%3D%22177.2%22%20r%3D%228.2%22%2F%3E%3Crect%20x%3D%22287.4%22%20y%3D%22153.8%22%20width%3D%227%22%20height%3D%2238.2%22%2F%3E%3Ccircle%20cx%3D%22290.9%22%20cy%3D%22123.6%22%20r%3D%2225.6%22%2F%3E%3Ccircle%20cx%3D%22274.0%22%20cy%3D%22137.7%22%20r%3D%2218.4%22%2F%3E%3Ccircle%20cx%3D%22307.7%22%20cy%3D%22137.7%22%20r%3D%2218.4%22%2F%3E%3Ccircle%20cx%3D%22290.9%22%20cy%3D%2297.4%22%20r%3D%2215.8%22%2F%3E%3Crect%20x%3D%22332.8%22%20y%3D%22155.2%22%20width%3D%227%22%20height%3D%2236.8%22%2F%3E%3Ccircle%20cx%3D%22336.3%22%20cy%3D%22126.4%22%20r%3D%2226.6%22%2F%3E%3Ccircle%20cx%3D%22318.8%22%20cy%3D%22139.9%22%20r%3D%2219.1%22%2F%3E%3Ccircle%20cx%3D%22353.9%22%20cy%3D%22139.9%22%20r%3D%2219.1%22%2F%3E%3Ccircle%20cx%3D%22336.3%22%20cy%3D%22101.4%22%20r%3D%2216.5%22%2F%3E%3Ccircle%20cx%3D%22412.3%22%20cy%3D%22178.8%22%20r%3D%228.7%22%2F%3E%3Ccircle%20cx%3D%22429.1%22%20cy%3D%22178.8%22%20r%3D%228.7%22%2F%3E%3Ccircle%20cx%3D%22420.7%22%20cy%3D%22174.1%22%20r%3D%2211.0%22%2F%3E%3Crect%20x%3D%22468.5%22%20y%3D%22155.7%22%20width%3D%226%22%20height%3D%2236.3%22%2F%3E%3Cpath%20d%3D%22M454.1%20186.0%20L471.5%20131.1%20L488.9%20186.0%20Z%22%2F%3E%3Cpath%20d%3D%22M459.4%20157.6%20L471.5%20108.3%20L483.7%20157.6%20Z%22%2F%3E%3Cpath%20d%3D%22M464.2%20133.0%20L471.5%2091.3%20L478.9%20133.0%20Z%22%2F%3E%3Crect%20x%3D%22538.9%22%20y%3D%22150.2%22%20width%3D%226%22%20height%3D%2241.8%22%2F%3E%3Cellipse%20cx%3D%22541.9%22%20cy%3D%22118.9%22%20rx%3D%229.5%22%20ry%3D%2247.0%22%2F%3E%3Crect%20x%3D%22624.3%22%20y%3D%22157.9%22%20width%3D%227%22%20height%3D%2234.1%22%2F%3E%3Ccircle%20cx%3D%22627.8%22%20cy%3D%22131.6%22%20r%3D%2225.4%22%2F%3E%3Ccircle%20cx%3D%22611.0%22%20cy%3D%22143.9%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22644.6%22%20cy%3D%22143.9%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22627.8%22%20cy%3D%22108.8%22%20r%3D%2215.8%22%2F%3E%3Crect%20x%3D%22700.0%22%20y%3D%22158.5%22%20width%3D%227%22%20height%3D%2233.5%22%2F%3E%3Ccircle%20cx%3D%22703.5%22%20cy%3D%22132.7%22%20r%3D%2227.2%22%2F%3E%3Ccircle%20cx%3D%22685.6%22%20cy%3D%22144.7%22%20r%3D%2219.6%22%2F%3E%3Ccircle%20cx%3D%22721.5%22%20cy%3D%22144.7%22%20r%3D%2219.6%22%2F%3E%3Ccircle%20cx%3D%22703.5%22%20cy%3D%22110.3%22%20r%3D%2216.9%22%2F%3E%3Ccircle%20cx%3D%22757.9%22%20cy%3D%22180.0%22%20r%3D%227.2%22%2F%3E%3Ccircle%20cx%3D%22771.9%22%20cy%3D%22180.0%22%20r%3D%227.2%22%2F%3E%3Ccircle%20cx%3D%22764.9%22%20cy%3D%22176.1%22%20r%3D%229.2%22%2F%3E%3Crect%20x%3D%22835.6%22%20y%3D%22155.5%22%20width%3D%227%22%20height%3D%2236.5%22%2F%3E%3Ccircle%20cx%3D%22839.1%22%20cy%3D%22126.8%22%20r%3D%2225.5%22%2F%3E%3Ccircle%20cx%3D%22822.3%22%20cy%3D%22140.2%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22855.9%22%20cy%3D%22140.2%22%20r%3D%2218.3%22%2F%3E%3Ccircle%20cx%3D%22839.1%22%20cy%3D%22102.0%22%20r%3D%2215.8%22%2F%3E%3Cpath%20d%3D%22M598.9%20186%20l-2.9%20-13.5%20l2.4%2013.5%20z%22%2F%3E%3Cpath%20d%3D%22M602.7%20186%20l4.8%20-18.3%20l-1.4%2018.3%20z%22%2F%3E%3Cpath%20d%3D%22M593.1%20186%20l-4.8%20-10.6%20l6.7%2010.6%20z%22%2F%3E%3Cpath%20d%3D%22M595.0%20186%20l-3.0%20-14.0%20l2.5%2014.0%20z%22%2F%3E%3Cpath%20d%3D%22M599.0%20186%20l5.0%20-18.9%20l-1.5%2018.9%20z%22%2F%3E%3Cpath%20d%3D%22M589.1%20186%20l-5.0%20-11.0%20l7.0%2011.0%20z%22%2F%3E%3Cpath%20d%3D%22M356.6%20186%20l-2.4%20-11.3%20l2.0%2011.3%20z%22%2F%3E%3Cpath%20d%3D%22M359.8%20186%20l4.0%20-15.4%20l-1.2%2015.4%20z%22%2F%3E%3Cpath%20d%3D%22M351.8%20186%20l-4.0%20-8.9%20l5.7%208.9%20z%22%2F%3E%3Cpath%20d%3D%22M125.8%20186%20l-3.0%20-13.8%20l2.5%2013.8%20z%22%2F%3E%3Cpath%20d%3D%22M129.8%20186%20l4.9%20-18.7%20l-1.5%2018.7%20z%22%2F%3E%3Cpath%20d%3D%22M119.9%20186%20l-4.9%20-10.8%20l6.9%2010.8%20z%22%2F%3E%3Cpath%20d%3D%22M652.7%20186%20l-2.9%20-13.6%20l2.4%2013.6%20z%22%2F%3E%3Cpath%20d%3D%22M656.5%20186%20l4.9%20-18.4%20l-1.5%2018.4%20z%22%2F%3E%3Cpath%20d%3D%22M646.8%20186%20l-4.9%20-10.7%20l6.8%2010.7%20z%22%2F%3E%3Cpath%20d%3D%22M667.1%20186%20l-3.0%20-14.2%20l2.5%2014.2%20z%22%2F%3E%3Cpath%20d%3D%22M671.1%20186%20l5.1%20-19.3%20l-1.5%2019.3%20z%22%2F%3E%3Cpath%20d%3D%22M661.0%20186%20l-5.1%20-11.2%20l7.1%2011.2%20z%22%2F%3E%3Cpath%20d%3D%22M787.8%20186%20l-3.2%20-14.9%20l2.7%2014.9%20z%22%2F%3E%3Cpath%20d%3D%22M792.0%20186%20l5.3%20-20.2%20l-1.6%2020.2%20z%22%2F%3E%3Cpath%20d%3D%22M781.4%20186%20l-5.3%20-11.7%20l7.4%2011.7%20z%22%2F%3E%3Cpath%20d%3D%22M291.8%20186%20l-2.6%20-12.0%20l2.1%2012.0%20z%22%2F%3E%3Cpath%20d%3D%22M295.2%20186%20l4.3%20-16.3%20l-1.3%2016.3%20z%22%2F%3E%3Cpath%20d%3D%22M286.7%20186%20l-4.3%20-9.4%20l6.0%209.4%20z%22%2F%3E%3Cpath%20d%3D%22M64.4%20186%20l-2.4%20-11.4%20l2.0%2011.4%20z%22%2F%3E%3Cpath%20d%3D%22M67.6%20186%20l4.1%20-15.5%20l-1.2%2015.5%20z%22%2F%3E%3Cpath%20d%3D%22M59.5%20186%20l-4.1%20-9.0%20l5.7%209.0%20z%22%2F%3E%3Cpath%20d%3D%22M771.9%20186%20l-3.4%20-16.1%20l2.9%2016.1%20z%22%2F%3E%3Cpath%20d%3D%22M776.5%20186%20l5.7%20-21.8%20l-1.7%2021.8%20z%22%2F%3E%3Cpath%20d%3D%22M765.0%20186%20l-5.7%20-12.6%20l8.0%2012.6%20z%22%2F%3E%3Cpath%20d%3D%22M673.2%20186%20l-2.5%20-11.8%20l2.1%2011.8%20z%22%2F%3E%3Cpath%20d%3D%22M676.6%20186%20l4.2%20-16.0%20l-1.3%2016.0%20z%22%2F%3E%3Cpath%20d%3D%22M668.2%20186%20l-4.2%20-9.3%20l5.9%209.3%20z%22%2F%3E%3Cpath%20d%3D%22M592.5%20186%20l-2.6%20-11.9%20l2.1%2011.9%20z%22%2F%3E%3Cpath%20d%3D%22M595.9%20186%20l4.3%20-16.2%20l-1.3%2016.2%20z%22%2F%3E%3Cpath%20d%3D%22M587.4%20186%20l-4.3%20-9.4%20l6.0%209.4%20z%22%2F%3E%3Cpath%20d%3D%22M795.5%20186%20l-3.2%20-14.9%20l2.7%2014.9%20z%22%2F%3E%3Cpath%20d%3D%22M799.7%20186%20l5.3%20-20.2%20l-1.6%2020.2%20z%22%2F%3E%3Cpath%20d%3D%22M789.1%20186%20l-5.3%20-11.7%20l7.4%2011.7%20z%22%2F%3E%3Cpath%20d%3D%22M671.7%20186%20l-3.1%20-14.6%20l2.6%2014.6%20z%22%2F%3E%3Cpath%20d%3D%22M675.8%20186%20l5.2%20-19.8%20l-1.6%2019.8%20z%22%2F%3E%3Cpath%20d%3D%22M665.4%20186%20l-5.2%20-11.5%20l7.3%2011.5%20z%22%2F%3E%3Cpath%20d%3D%22M377.5%20186%20l-3.4%20-16.0%20l2.8%2016.0%20z%22%2F%3E%3Cpath%20d%3D%22M382.1%20186%20l5.7%20-21.6%20l-1.7%2021.6%20z%22%2F%3E%3Cpath%20d%3D%22M370.7%20186%20l-5.7%20-12.5%20l8.0%2012.5%20z%22%2F%3E%3Cpath%20d%3D%22M860.0%20186%20l-2.7%20-12.6%20l2.2%2012.6%20z%22%2F%3E%3Cpath%20d%3D%22M863.6%20186%20l4.5%20-17.0%20l-1.3%2017.0%20z%22%2F%3E%3Cpath%20d%3D%22M854.6%20186%20l-4.5%20-9.9%20l6.3%209.9%20z%22%2F%3E%3Cpath%20d%3D%22M394.4%20186%20l-3.3%20-15.3%20l2.7%2015.3%20z%22%2F%3E%3Cpath%20d%3D%22M398.8%20186%20l5.5%20-20.8%20l-1.6%2020.8%20z%22%2F%3E%3Cpath%20d%3D%22M387.8%20186%20l-5.5%20-12.0%20l7.7%2012.0%20z%22%2F%3E%3Cpath%20d%3D%22M609.8%20186%20l-2.9%20-13.5%20l2.4%2013.5%20z%22%2F%3E%3Cpath%20d%3D%22M613.7%20186%20l4.8%20-18.3%20l-1.4%2018.3%20z%22%2F%3E%3Cpath%20d%3D%22M604.0%20186%20l-4.8%20-10.6%20l6.7%2010.6%20z%22%2F%3E%3Cpath%20d%3D%22M405.6%20186%20l-3.6%20-16.6%20l3.0%2016.6%20z%22%2F%3E%3Cpath%20d%3D%22M410.4%20186%20l5.9%20-22.6%20l-1.8%2022.6%20z%22%2F%3E%3Cpath%20d%3D%22M398.5%20186%20l-5.9%20-13.1%20l8.3%2013.1%20z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");filter:drop-shadow(0 -2px 16px rgba(255,106,26,.26))}
 .trees--near{z-index:-1}
 #fireflies{position:absolute;inset:0;z-index:-1;pointer-events:none}
 
@@ -104,10 +108,11 @@ h1{
 h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 @keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
 .tagline{color:var(--muted);margin:16px 0 34px;font-size:1.15rem}
-.hero__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero__cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn__ic{width:1.25em;height:1.25em;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:17px 32px;border-radius:999px;font-weight:600;font-size:1.05rem;
+  padding:16px 26px;border-radius:999px;font-weight:600;font-size:1.05rem;white-space:nowrap;
   transition:transform .25s var(--ease),box-shadow .25s,background .25s;
   will-change:transform;
 }
@@ -263,6 +268,8 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 .tabbar svg{width:26px;height:26px}
 
 /* ---------- CARRITO ---------- */
+.no-cart .cart-fab,.no-cart .sheet,.no-cart .backdrop{display:none!important}
+.no-cart .card__foot .add{display:none!important}
 .cart-fab{
   position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:51;
   width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
@@ -454,6 +461,8 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
   .soc{width:48px;height:48px}
 }
 
+@media(max-width:400px){.btn{padding:14px 18px;font-size:.97rem;gap:6px}.hero__cta{gap:8px}}
+
 /* pantallas bajas: todo entra sin taparse */
 @media(max-height:760px){
   .hero{padding-bottom:124px}
@@ -462,8 +471,8 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
   .tagline{font-size:1rem;margin:10px 0 20px}
   .brand{margin-bottom:18px}
   .brand__name{font-size:10px;letter-spacing:.36em}
-  .hero__cta{gap:10px}
-  .btn{padding:13px 22px;font-size:.96rem}
+  .hero__cta{gap:9px}
+  .btn{padding:12px 17px;font-size:.93rem;gap:6px}
   .socials{margin-top:18px;gap:12px}
   .soc{width:46px;height:46px}
   .soc svg{width:21px;height:21px}
@@ -508,13 +517,27 @@ footer .treeline{margin-bottom:-6px}
 <header class="hero" id="inicio">
   <div class="hero__sky" aria-hidden="true"></div>
 
-  <svg class="trees trees--far" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#120c07" d="M0 260V176q60-26 120-14t120 6 120-16 120 10 120-14 120 12 120-10 120 14 120-8 120 10V260Z"/>
-  </svg>
-  <svg class="trees trees--near" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#0d0906" d="M0 220V206q70-22 140-10t140 4 140-12 140 8 140-10 140 8 140-6 140 10V220Z"/>
-    <g fill="#0d0906"><path d="M-5 220 L10 152 L25 220 Z"/><path d="M74 220 L87 131 L100 220 Z"/><path d="M122 220 L143 120 L164 220 Z"/><path d="M179 220 L201 149 L223 220 Z"/><path d="M240 220 L256 140 L272 220 Z"/><path d="M290 220 L310 167 L330 220 Z"/><path d="M372 220 L388 168 L404 220 Z"/><path d="M426 220 L445 137 L464 220 Z"/><path d="M478 220 L500 120 L522 220 Z"/><path d="M536 220 L559 158 L582 220 Z"/><path d="M592 220 L614 136 L636 220 Z"/><path d="M674 220 L691 169 L708 220 Z"/><path d="M730 220 L745 137 L760 220 Z"/><path d="M800 220 L815 146 L830 220 Z"/><path d="M879 220 L901 165 L923 220 Z"/><path d="M956 220 L972 137 L988 220 Z"/><path d="M1008 220 L1030 135 L1052 220 Z"/><path d="M1080 220 L1094 149 L1108 220 Z"/><path d="M1167 220 L1181 127 L1195 220 Z"/></g>
-  </svg>
+  <div class="trees trees--far" aria-hidden="true"></div>
+  <div class="trees trees--near" aria-hidden="true"></div>
+  <div class="fence" aria-hidden="true">
+<svg viewBox="0 0 900 120" preserveAspectRatio="none">
+  <g fill="#100a06">
+    <rect x="-6" y="34" width="14" height="86"/><rect x="84" y="34" width="14" height="86"/>
+    <rect x="174" y="34" width="14" height="86"/><rect x="264" y="34" width="14" height="86"/>
+    <rect x="354" y="34" width="14" height="86"/><rect x="444" y="34" width="14" height="86"/>
+    <rect x="792" y="34" width="14" height="86"/><rect x="886" y="34" width="14" height="86"/>
+    <rect x="-6" y="54" width="560" height="13"/><rect x="-6" y="90" width="560" height="13"/>
+    <rect x="736" y="54" width="176" height="13"/><rect x="736" y="90" width="176" height="13"/>
+    <rect x="534" y="6" width="20" height="114"/><rect x="726" y="6" width="20" height="114"/>
+    <rect x="552" y="18" width="176" height="11"/><rect x="552" y="38" width="176" height="11"/>
+    <rect x="552" y="58" width="176" height="11"/><rect x="552" y="78" width="176" height="11"/>
+    <rect x="552" y="98" width="176" height="11"/>
+    <path d="M558 108 L570 108 L730 18 L718 18 Z"/>
+    <circle cx="560" cy="66" r="7"/><circle cx="722" cy="66" r="7"/>
+  </g>
+  <path d="M567 66 Q644 78 716 66" fill="none" stroke="#100a06" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+</svg>
+</div>
 
 <svg class="lights" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
     <path class="wire" d="M0 46 Q150 92 300 60 T600 58 T900 62 T1200 44"/>
@@ -551,8 +574,8 @@ footer .treeline{margin-bottom:-6px}
     <p class="tagline">Tragos de autor, campo y luz cálida.<br>Escaneá la carta y elegí tu noche.</p>
 
     <div class="hero__cta">
-      <a href="#carta" class="btn btn--neon">Ver la carta</a>
-      <a href="#galeria" class="btn btn--ghost">Galería</a>
+      <a href="#carta" class="btn btn--neon"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13.2V20M8.4 20h7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="6.6" r="1.7" fill="currentColor"/></svg><span>Ver la carta</span></a>
+      <a href="#galeria" class="btn btn--ghost"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h3.2l1.4-2.2h6.8l1.4 2.2H20a1.6 1.6 0 0 1 1.6 1.6v8.2A1.6 1.6 0 0 1 20 19.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Galería</span></a>
     </div>
     <div class="socials" id="socials">
       <a class="soc" data-net="instagram" aria-label="Instagram" target="_blank" rel="noopener">
@@ -581,7 +604,7 @@ footer .treeline{margin-bottom:-6px}
     <div class="section__head reveal">
       <span class="eyebrow">Barra de tragos</span>
       <h2>La carta</h2>
-      <p>Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra.</p>
+      <p id="cartaIntro">Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra.</p>
     </div>
 
     <div class="toolbar">
@@ -740,9 +763,20 @@ const $  = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const fmt = n => "$" + n.toLocaleString("es-AR");
 
+/* ============================================================
+   CONFIGURACIÓN RÁPIDA
+   carrito: true  → la gente puede armar el pedido y enviarlo
+   carrito: false → solo consulta de precios, sin carrito
+   ============================================================ */
+const CONFIG = { carrito: true };
+document.documentElement.classList.toggle("no-cart", !CONFIG.carrito);
+$("#cartaIntro").textContent = CONFIG.carrito
+  ? "Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra."
+  : "Carta de precios. Los pedidos se toman en la barra.";
+
 /* --- carrito --- */
 let io;
-const CART = new Map(JSON.parse(localStorage.getItem("mn_cart")||"[]"));
+const CART = new Map(CONFIG.carrito ? JSON.parse(localStorage.getItem("mn_cart")||"[]") : []);
 const saveCart = () => localStorage.setItem("mn_cart", JSON.stringify([...CART]));
 
 /* --- render carta --- */
@@ -771,9 +805,9 @@ function render(){
       <p>${d.d}</p>
       <div class="card__foot">
         ${d.t?`<span class="tag">${d.t}</span>`:`<span></span>`}
-        <button class="add" data-add="${d.n}" aria-label="Agregar ${d.n} al pedido">
+        ${CONFIG.carrito ? `<button class="add" data-add="${d.n}" aria-label="Agregar ${d.n} al pedido">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
+        </button>` : ""}
       </div>
     </article>`).join("");
   $("#empty").hidden = list.length>0;
