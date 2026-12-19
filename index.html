@@ -136,10 +136,10 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 
 /* ---------- SECCIONES ---------- */
 .section{
-  position:relative;padding:92px 22px 52px;max-width:1080px;margin:0 auto;
+  position:relative;padding:60px 22px 52px;max-width:1080px;margin:0 auto;
   scroll-margin-top:20px;
 }
-.section__head{max-width:620px;margin-bottom:28px}
+.section__head{max-width:620px;margin-bottom:24px}
 .section__head .eyebrow{display:block}
 .eyebrow{
   display:inline-block;font-size:11px;letter-spacing:.34em;text-transform:uppercase;
@@ -764,7 +764,7 @@ const fmt = n => "$" + n.toLocaleString("es-AR");
    carrito: true  → la gente puede armar el pedido y enviarlo
    carrito: false → solo consulta de precios, sin carrito
    ============================================================ */
-const CONFIG = { carrito: true };
+const CONFIG = { carrito: false };
 document.documentElement.classList.toggle("no-cart", !CONFIG.carrito);
 $("#cartaIntro").textContent = CONFIG.carrito
   ? "Tocá el + para armar tu pedido y enviarlo a la barra. Los precios incluyen servicio de barra."
