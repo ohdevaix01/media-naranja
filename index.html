@@ -192,6 +192,48 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 }
 .menu-tab[aria-selected="true"] svg{stroke-width:2}
 
+/* pantalla completa de la carta */
+.menu-view{
+  position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#150e08 0%,#0a0908 45%);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;
+}
+.menu-view.open{opacity:1;visibility:visible;transform:none}
+.menu-view__top{
+  flex:none;padding:12px 16px 8px;
+  background:rgba(10,9,8,.94);border-bottom:1px solid rgba(255,255,255,.07);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.menu-view__inner{width:100%;max-width:1040px;margin:0 auto}
+.menu-view__row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.menu-view__row .menu-tabs{flex:1;margin:0;gap:8px}
+.menu-view__row .menu-tab{padding:13px 8px;border-radius:13px;font-size:1.05rem;gap:7px}
+.menu-view__row .menu-tab svg{width:20px;height:20px}
+.menu-view__x{
+  flex:none;width:44px;height:44px;border-radius:13px;cursor:pointer;
+  font-size:1.1rem;line-height:1;color:var(--cream);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.menu-view .search{margin-bottom:8px}
+.menu-view .search input{padding:13px 14px 13px 46px;font-size:1.04rem;border-radius:13px}
+.menu-view .search svg{left:14px}
+.menu-view .chips{padding:0 0 2px}
+.menu-view .chip{padding:9px 16px;font-size:.96rem}
+.menu-view__body{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:14px 16px 130px;
+}
+.menu-view__body .menu-group + .menu-group{margin-top:20px}
+.menu-view__body .group-h{font-size:.92rem;letter-spacing:.14em;margin:0 0 8px}
+.menu-view__body .grid{gap:10px;padding-top:0}
+.menu-view__body .card{padding:13px 15px;border-radius:14px}
+.menu-view__body .card h3{font-size:1.1rem;line-height:1.25}
+.menu-view__body .card p{font-size:.95rem;line-height:1.4;margin:4px 0 0}
+.menu-view__body .price{font-size:1.14rem}
+.menu-view__body .card__foot{margin-top:8px}
+.menu-view__body .empty{margin-top:10px}
+
 /* grupos de la carta */
 .menu-group + .menu-group{margin-top:30px}
 .group-h{
@@ -200,7 +242,24 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
   letter-spacing:.16em;text-transform:uppercase;color:var(--neon-2);
 }
 .group-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,106,26,.45),transparent)}
-.card--promo{border-color:rgba(255,106,26,.55);box-shadow:0 0 0 1px rgba(255,106,26,.18),0 14px 34px rgba(255,106,26,.12)}
+.card--promo{
+  border-color:rgba(255,106,26,.6);
+  box-shadow:0 0 0 1px rgba(255,106,26,.2),0 14px 34px rgba(255,106,26,.16);
+  padding-bottom:34px;
+}
+/* moñito de promo, abajo a la derecha */
+.bow{
+  position:absolute;right:5px;bottom:3px;width:48px;height:40px;pointer-events:none;
+  transform-origin:50% 25%;
+  filter:drop-shadow(0 3px 9px rgba(255,106,26,.55));
+  animation:bowSway 3.8s ease-in-out infinite;
+}
+.bow .loop{fill:#ff9147;stroke:rgba(70,28,6,.55);stroke-width:.9}
+.bow .tail{fill:#e8570e;stroke:rgba(70,28,6,.55);stroke-width:.9}
+.bow .knot{fill:#ffe0bd;stroke:rgba(70,28,6,.5);stroke-width:.9}
+@keyframes bowSway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.bow{animation:none}}
+.menu-view__body .card--promo{padding-bottom:34px}
 .info-grid{margin-top:34px}
 
 .grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start;padding-top:6px}
@@ -658,38 +717,6 @@ footer .treeline{margin-bottom:-6px}
 </div>
 
 <main>
-  <!-- ============ CARTA ============ -->
-  <section class="section" id="carta">
-    <div class="section__head reveal">
-      <span class="eyebrow">La carta</span>
-      <h2>Bebidas y platos</h2>
-      <p id="cartaIntro">Elegí Bebidas o Platos y buscá lo que quieras. Los precios ya incluyen el servicio de barra.</p>
-    </div>
-
-    <div class="toolbar">
-      <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Elegir bebidas o platos">
-        <button type="button" class="menu-tab is-on" role="tab" data-tab="bebidas" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z"/><path d="M12 13.2V20M8.4 20h7.2"/></svg>
-          Bebidas
-        </button>
-        <button type="button" class="menu-tab" role="tab" data-tab="platos" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/></svg>
-          Platos
-        </button>
-      </div>
-      <div class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar bebida…" autocomplete="off" aria-label="Buscar en la carta">
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div>
-    </div>
-
-    <div id="menu"></div>
-    <p class="empty" id="empty" hidden>No encontramos eso. Probá con otra palabra.</p>
-  </section>
-
-  <div class="plank" aria-hidden="true"></div>
-
   <!-- ============ GALERÍA + INFO ============ -->
   <section class="section" id="info">
     <div class="section__head reveal">
@@ -714,6 +741,38 @@ footer .treeline{margin-bottom:-6px}
     </div>
   </section>
 </main>
+
+<!-- ============ CARTA (pantalla completa) ============ -->
+<div class="menu-view" id="menuView" role="dialog" aria-modal="true" aria-label="La carta">
+  <div class="menu-view__top">
+    <div class="menu-view__inner">
+      <div class="menu-view__row">
+        <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Elegir bebidas o platos">
+          <button type="button" class="menu-tab" role="tab" data-tab="bebidas" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z"/><path d="M12 13.2V20M8.4 20h7.2"/></svg>
+            Bebidas
+          </button>
+          <button type="button" class="menu-tab" role="tab" data-tab="platos" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+            Platos
+          </button>
+        </div>
+        <button type="button" class="menu-view__x" id="menuClose" aria-label="Cerrar la carta">✕</button>
+      </div>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar bebida…" autocomplete="off" aria-label="Buscar en la carta">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div>
+    </div>
+  </div>
+  <div class="menu-view__body" id="menuScroll">
+    <div class="menu-view__inner">
+      <div id="menu"></div>
+      <p class="empty" id="empty" hidden>No encontramos eso. Probá con otra palabra.</p>
+    </div>
+  </div>
+</div>
 
 <footer>
   <svg class="treeline" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V64l22-18 20 22 18-30 22 26 20-20 24 28 18-24 22 20 20-26 22 24 20-18 24 26 18-22 22 24 20-20 22 26 20-22 22 24 18-18 22 22 20-24 22 26 18-20 22 22 20-18 24 26 18-22 22 24 20-20 22 24 20-26 22 22 18-18 24 24 20-22 22 26 20-20 22 22 18-16 22 20 20-24 22 22 18-18 24 24 20-20 22 26 20-22 22 20 18-18 22 24 20-20 22 22V90Z"/></svg>
@@ -838,10 +897,6 @@ const fmt = n => "$" + n.toLocaleString("es-AR");
 const CONFIG = { carrito: false, navidad: true };
 document.documentElement.classList.toggle("no-cart", !CONFIG.carrito);
 document.documentElement.classList.toggle("navidad", !!CONFIG.navidad);
-$("#cartaIntro").textContent = CONFIG.carrito
-  ? "Elegí Bebidas o Platos, tocá el + y enviá el pedido a la barra. Los precios incluyen servicio de barra."
-  : "Elegí Bebidas o Platos y buscá lo que quieras. Los precios ya incluyen el servicio de barra.";
-
 /* --- carrito --- */
 let io;
 const CART = new Map(CONFIG.carrito ? JSON.parse(localStorage.getItem("mn_cart")||"[]") : []);
@@ -860,6 +915,14 @@ function renderChips(){
     `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===activeCat}">${c}</button>`).join("");
 }
 
+const BOW = `<svg class="bow" viewBox="0 0 44 36" aria-hidden="true">
+  <path class="tail" d="M20 19 L12.5 33 L20 30.2 L22 21 Z"/>
+  <path class="tail" d="M24 19 L31.5 33 L24 30.2 L22 21 Z"/>
+  <path class="loop" d="M22 17 C15 6.5 3.5 7.5 4.5 17.5 C5.5 27 15.5 25.5 22 18.5 Z"/>
+  <path class="loop" d="M22 17 C29 6.5 40.5 7.5 39.5 17.5 C38.5 27 28.5 25.5 22 18.5 Z"/>
+  <ellipse class="knot" cx="22" cy="17.6" rx="4.3" ry="4.7"/>
+</svg>`;
+
 function cardHTML(d, i){
   return `<article class="card reveal${d.t?" card--promo":""}" style="transition-delay:${Math.min(i*35,210)}ms">
     <div class="card__top">
@@ -873,6 +936,7 @@ function cardHTML(d, i){
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
       </button>`:""}
     </div>`:""}
+    ${d.t?BOW:""}
   </article>`;
 }
 
@@ -894,7 +958,9 @@ function render(){
   observe();
 }
 
-function setTab(name, goToSection){
+const resetScroll = () => { $("#menuScroll").scrollTop = 0; };
+
+function setTab(name){
   menuTab = name; activeCat = "Todos"; query = "";
   $("#q").value = "";
   $("#q").placeholder = name==="bebidas" ? "Buscar bebida…" : "Buscar plato…";
@@ -903,8 +969,25 @@ function setTab(name, goToSection){
     b.setAttribute("aria-selected", on);
     b.classList.toggle("is-on", on);
   });
-  renderChips(); render(); paintNav(name);
-  if(goToSection) $("#carta").scrollIntoView({behavior:"smooth", block:"start"});
+  renderChips(); render(); paintNav(name); resetScroll();
+}
+
+/* abrir / cerrar la pantalla de la carta */
+const menuView = $("#menuView");
+let lastFocus = null;
+function openMenu(name){
+  if(name) setTab(name);
+  lastFocus = document.activeElement;
+  menuView.classList.add("open");
+  document.body.style.overflow = "hidden";
+  resetScroll();
+  $("#menuClose").focus({preventScroll:true});
+}
+function closeMenu(){
+  if(!menuView.classList.contains("open")) return;
+  menuView.classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus({preventScroll:true});
 }
 
 $("#menuTabs").addEventListener("click", e=>{
@@ -912,16 +995,19 @@ $("#menuTabs").addEventListener("click", e=>{
   setTab(b.dataset.tab);
 });
 $$("[data-go]").forEach(a=>a.addEventListener("click", e=>{
-  e.preventDefault(); setTab(a.dataset.go, true);
+  e.preventDefault(); openMenu(a.dataset.go);
 }));
+$("#menuClose").addEventListener("click", closeMenu);
+$$('.tabbar a:not([data-go])').forEach(a=>a.addEventListener("click", closeMenu));
+addEventListener("keydown", e=>{ if(e.key==="Escape") closeMenu(); });
 
 $("#chips").addEventListener("click", e=>{
   const b = e.target.closest(".chip"); if(!b) return;
   activeCat = b.dataset.cat;
   $$(".chip").forEach(c=>c.setAttribute("aria-pressed", c===b));
-  render();
+  render(); resetScroll();
 });
-$("#q").addEventListener("input", e=>{ query = e.target.value; render(); });
+$("#q").addEventListener("input", e=>{ query = e.target.value; render(); resetScroll(); });
 
 setTab("bebidas");
 
@@ -1018,15 +1104,15 @@ function observe(){
 observe();
 
 /* --- tabs activos --- */
-const sections = ["carta","info"].map(id=>document.getElementById(id));
-if("IntersectionObserver" in window){
+const infoSection = document.getElementById("info");
+if("IntersectionObserver" in window && infoSection){
   const so = new IntersectionObserver(es=>{
     es.forEach(en=>{
-      if(!en.isIntersecting) return;
+      if(!en.isIntersecting || menuView.classList.contains("open")) return;
       paintNav(en.target.id==="info" ? "info" : menuTab);
     });
   },{threshold:.35});
-  sections.forEach(s=>so.observe(s));
+  so.observe(infoSection);
 }
 
 /* --- progreso de scroll --- */
