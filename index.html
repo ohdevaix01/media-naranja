@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__content{position:relative;z-index:2;text-align:center;max-width:560px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}
-.logo{width:246px;height:246px;filter:drop-shadow(0 0 26px rgba(255,106,26,.5))}
+.logo{width:304px;height:304px;filter:drop-shadow(0 0 26px rgba(255,106,26,.5))}
 .logo .pulse{animation:logoPulse 4.5s ease-in-out infinite;transform-origin:center}
 @keyframes logoPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand__name{
@@ -500,15 +500,15 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 
 /* pantallas bajas: todo entra sin taparse */
 @media(max-height:830px){
-  .hero{padding-bottom:136px}
-  .logo{width:196px;height:196px}
+  .hero{padding-bottom:148px}
+  .logo{width:240px;height:240px}
   h1{font-size:clamp(2.2rem,8.6vw,2.9rem)}
-  .tagline{font-size:1rem;margin:8px 0 16px}
-  .brand{margin-bottom:14px}
+  .tagline{font-size:1rem;margin:6px 0 12px}
+  .brand{margin-bottom:10px}
   .brand__name{font-size:10px;letter-spacing:.3em}
   .hero__cta{gap:9px}
   .btn{padding:14px 20px;font-size:1.02rem;gap:7px}
-  .socials{margin-top:14px;gap:12px}
+  .socials{margin-top:10px;gap:12px}
   .soc{width:50px;height:50px}
   .soc svg{width:24px;height:24px}
   .hero__hint{display:none}
@@ -517,7 +517,7 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 /* teléfonos chicos y bajos (SE, 320x568) */
 @media(max-height:660px){
   .hero{padding-bottom:118px}
-  .logo{width:140px;height:140px}
+  .logo{width:164px;height:164px}
   h1{font-size:clamp(1.7rem,7vw,2.1rem)}
   .tagline{font-size:.9rem;line-height:1.35;margin:6px 0 10px}
   .brand{margin-bottom:8px;gap:6px}
@@ -595,9 +595,8 @@ footer .treeline{margin-bottom:-6px}
     <div class="brand">
       <div class="logo-wrap">
       <span class="logo-ring"></span><span class="logo-ring"></span><span class="logo-ring"></span>
-      <img class="logo" src="img/logo.png" alt="Media Naranja" width="246" height="246" decoding="async">
+      <img class="logo" src="img/logo.png" alt="Media Naranja" width="304" height="304" decoding="async">
       </div>
-      <span class="brand__name">Multiespacio · San Luis</span>
     </div>
 
     <h1 class="sr-only">Media Naranja · Multiespacio para eventos en San Luis</h1>
