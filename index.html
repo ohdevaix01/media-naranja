@@ -8,7 +8,7 @@
 <title>Media Naranja · Carta de tragos</title>
 <meta name="description" content="Multiespacio Media Naranja. Carta de tragos, galería de eventos y contacto.">
 <meta property="og:title" content="Media Naranja · Carta de tragos">
-<meta property="og:description" content="Tragos de autor en el campo. Escaneá, elegí y pedí.">
+<meta property="og:description" content="Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23ff6a1a'/></svg>">
 <style>
@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .hero__content{position:relative;z-index:2;text-align:center;max-width:560px}
 .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}
-.logo{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(255,106,26,.5))}
+.logo{width:172px;height:172px;filter:drop-shadow(0 0 26px rgba(255,106,26,.5))}
 .logo .pulse{animation:logoPulse 4.5s ease-in-out infinite;transform-origin:center}
 @keyframes logoPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand__name{
@@ -224,7 +224,7 @@ h1 em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent}
 .rail::-webkit-scrollbar{display:none}
 .shot{
   position:relative;flex:0 0 78%;max-width:420px;aspect-ratio:4/5;border-radius:20px;
-  overflow:hidden;scroll-snap-align:center;border:1px solid var(--line);
+  overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);
   background:#141010;
 }
 @media(min-width:760px){.shot{flex-basis:38%}}
@@ -468,7 +468,7 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 /* pantallas bajas: todo entra sin taparse */
 @media(max-height:760px){
   .hero{padding-bottom:124px}
-  .logo{width:104px;height:104px}
+  .logo{width:132px;height:132px}
   h1{font-size:clamp(2.2rem,8.6vw,2.9rem)}
   .tagline{font-size:1rem;margin:10px 0 20px}
   .brand{margin-bottom:18px}
@@ -479,6 +479,19 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
   .soc{width:46px;height:46px}
   .soc svg{width:21px;height:21px}
   .hero__hint{display:none}
+}
+
+/* teléfonos chicos y bajos (SE, 320x568) */
+@media(max-height:660px){
+  .hero{padding-bottom:112px}
+  .logo{width:104px;height:104px}
+  h1{font-size:clamp(1.9rem,7.6vw,2.4rem)}
+  .tagline{font-size:.95rem;margin:8px 0 14px}
+  .brand{margin-bottom:12px;gap:8px}
+  .btn{padding:11px 14px;font-size:.9rem}
+  .socials{margin-top:12px;gap:10px}
+  .soc{width:42px;height:42px}
+  .soc svg{width:19px;height:19px}
 }
 
 /* ---------- madera ---------- */
@@ -541,23 +554,20 @@ footer .treeline{margin-bottom:-6px}
 </svg>
 </div>
 
-<svg class="lights" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
-    <path class="wire" d="M0 46 Q150 92 300 60 T600 58 T900 62 T1200 44"/>
-    <circle class="bulb" cx="60" cy="58" r="3.2" style="animation-delay:0.00s"/><circle class="bulb" cx="140" cy="64" r="3.2" style="animation-delay:0.21s"/><circle class="bulb" cx="220" cy="70" r="3.2" style="animation-delay:0.42s"/><circle class="bulb" cx="300" cy="58" r="3.2" style="animation-delay:0.63s"/><circle class="bulb" cx="380" cy="64" r="3.2" style="animation-delay:0.84s"/><circle class="bulb" cx="460" cy="70" r="3.2" style="animation-delay:1.05s"/><circle class="bulb" cx="540" cy="58" r="3.2" style="animation-delay:1.26s"/><circle class="bulb" cx="620" cy="64" r="3.2" style="animation-delay:1.47s"/><circle class="bulb" cx="700" cy="70" r="3.2" style="animation-delay:1.68s"/><circle class="bulb" cx="780" cy="58" r="3.2" style="animation-delay:1.89s"/><circle class="bulb" cx="860" cy="64" r="3.2" style="animation-delay:2.10s"/><circle class="bulb" cx="940" cy="70" r="3.2" style="animation-delay:2.31s"/><circle class="bulb" cx="1020" cy="58" r="3.2" style="animation-delay:2.52s"/><circle class="bulb" cx="1100" cy="64" r="3.2" style="animation-delay:2.73s"/><circle class="bulb" cx="1180" cy="70" r="3.2" style="animation-delay:2.94s"/>
-  </svg>
+<svg class="lights" id="lights" aria-hidden="true"></svg>
   <canvas id="fireflies" aria-hidden="true"></canvas>
 
   <div class="hero__content">
     <div class="brand">
       <div class="logo-wrap">
       <span class="logo-ring"></span><span class="logo-ring"></span><span class="logo-ring"></span>
-      <img class="logo" src="img/logo.png" alt="Media Naranja" width="132" height="132" decoding="async">
+      <img class="logo" src="img/logo.png" alt="Media Naranja" width="172" height="172" decoding="async">
       </div>
       <span class="brand__name">Multiespacio · San Luis</span>
     </div>
 
     <h1>Media <em>Naranja</em></h1>
-    <p class="tagline">Tragos de autor, campo y luz cálida.<br>Escaneá la carta y elegí tu noche.</p>
+    <p class="tagline">Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.</p>
 
     <div class="hero__cta">
       <a href="#carta" class="btn btn--neon"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9.2L4 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13.2V20M8.4 20h7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="6.6" r="1.7" fill="currentColor"/></svg><span>Ver la carta</span></a>
@@ -735,9 +745,11 @@ const DRINKS = [
 
 /* Galería: cambiá el gradiente por url('fotos/archivo.jpg') cuando tengas las fotos */
 const GALLERY = [
-  {cap:"Salón blanco bajo los árboles", sub:"Bodas",  img:"url('img/salon-blanco.webp')"},
-  {cap:"Baile folclórico",              sub:"Fiesta", img:"url('img/baile-folclorico.webp')"},
-  {cap:"Salón de quinceañera",          sub:"Quince", img:"url('img/salon-quinceanera.webp')"}
+  {cap:"Salón blanco bajo los árboles", sub:"Bodas",   img:"url('img/salon-blanco.webp')"},
+  {cap:"Pileta turquesa en el jardín",  sub:"Pileta",  img:"url('img/piscina-turquesa.webp')"},
+  {cap:"Baile folclórico",              sub:"Fiesta",  img:"url('img/baile-folclorico.webp')"},
+  {cap:"Pileta entre sillas blancas",   sub:"Pileta",  img:"url('img/piscina-rural.webp')"},
+  {cap:"Salón de quinceañera",          sub:"Quince",  img:"url('img/salon-quinceanera.webp')"}
 ];
 
 /* ============================================================
@@ -926,6 +938,34 @@ addEventListener("pointermove",e=>{ tx=e.clientX; ty=e.clientY; glow.style.opaci
 })();
 
 /* --- luciérnagas --- */
+/* --- guirnalda de luces (se dibuja según el ancho real) --- */
+const NS = "http://www.w3.org/2000/svg";
+function garland(){
+  const svg = $("#lights"); if(!svg) return;
+  const W = Math.max(320, Math.round(svg.getBoundingClientRect().width || document.documentElement.clientWidth));
+  const n = Math.max(8, Math.round(W / (W < 560 ? 46 : 66)));
+  const yAt = x => 44 + 15*Math.sin(x/155) + 5*Math.sin(x/49);
+  svg.setAttribute("viewBox", `0 0 ${W} 130`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.replaceChildren();
+  const wire = document.createElementNS(NS, "path");
+  let d = "";
+  for(let i=0;i<=n;i++){ const x = W*i/n, y = yAt(x); d += (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
+  wire.setAttribute("d", d); wire.setAttribute("class", "wire");
+  svg.appendChild(wire);
+  for(let i=0;i<n;i++){
+    const x = W*(i+0.5)/n, y = yAt(x) + 7;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "bulb");
+    c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
+    c.setAttribute("r", (2.5 + (i%3)*0.55).toFixed(2));
+    c.style.animationDelay = (i*0.17).toFixed(2)+"s";
+    svg.appendChild(c);
+  }
+}
+garland();
+addEventListener("resize", ()=>{ clearTimeout(window.__gl); window.__gl = setTimeout(garland, 120); });
+
 const cv=$("#fireflies"), ctx=cv.getContext("2d");
 let W,H,flies=[],raf;
 
