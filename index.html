@@ -2,11 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="img/logo.png" type="image/png">
-<title>Media Naranja · Carta de vinos</title>
-<meta name="description" content="Multiespacio Media Naranja. Carta de vinos, galería de eventos y contacto.">
+<title>Media Naranja · Carta de bebidas y platos</title>
+<meta name="description" content="Multiespacio Media Naranja. Carta de bebidas y platos, galería de eventos y contacto.">
 <meta property="og:title" content="Media Naranja · Carta de vinos">
 <meta property="og:description" content="Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.">
 <meta property="og:type" content="website">
@@ -1114,6 +1117,30 @@ if("IntersectionObserver" in window && infoSection){
   },{threshold:.35});
   so.observe(infoSection);
 }
+
+/* --- auto-actualización: si hay una versión nueva, recarga sola --- */
+const BUILD = "2026-12-05-2";
+let checking = false;
+async function checkBuild(){
+  if(checking) return;
+  checking = true;
+  try{
+    const r = await fetch(`version.json?t=${Date.now()}`, {cache:"no-store"});
+    const d = await r.json();
+    if(d.build && d.build !== BUILD){
+      const url = new URL(location.href);
+      if(url.searchParams.get("v") !== d.build){
+        url.searchParams.set("v", d.build);
+        location.replace(url.toString());
+      }
+    }
+  }catch(e){}
+  checking = false;
+}
+addEventListener("load", checkBuild);
+addEventListener("focus", checkBuild);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkBuild(); });
+setInterval(checkBuild, 120000);
 
 /* --- progreso de scroll --- */
 const bar=$("#progress");
