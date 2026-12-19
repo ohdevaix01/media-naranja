@@ -336,16 +336,35 @@ footer strong{color:var(--neon-2);font-weight:600}
 @keyframes twinkle{0%,100%{opacity:.45}45%{opacity:1}}
 
 /* ---------- NAVIDAD (temporal: CONFIG.navidad) ---------- */
-.lights .pine-base{fill:none;stroke:#1f4426;stroke-width:4.5;stroke-linecap:round;opacity:.9}
-.lights .needle{stroke:#2f6b3a;stroke-width:2.2;stroke-linecap:round;opacity:.85}
-.navidad .lights .bulb{animation:twinkle 2.3s ease-in-out infinite}
-.navidad .lights .bulb:nth-of-type(4n+1){fill:#ff5252;filter:drop-shadow(0 0 7px #ff5252)}
-.navidad .lights .bulb:nth-of-type(4n+2){fill:#ffd166;filter:drop-shadow(0 0 7px #ffd166)}
-.navidad .lights .bulb:nth-of-type(4n+3){fill:#59d98e;filter:drop-shadow(0 0 7px #59d98e)}
-.navidad .lights .bulb:nth-of-type(4n+4){fill:#6cb8ff;filter:drop-shadow(0 0 7px #6cb8ff)}
+.lights .pine-base{fill:none;stroke:#16351c;stroke-width:5.5;stroke-linecap:round;opacity:.95}
+.lights .needle{stroke-linecap:round}
+.lights .bulb-halo{opacity:.14}
+.navidad .lights .bulb{animation:twinkle 2.1s ease-in-out infinite}
 .xmas-orn{position:absolute;top:0;z-index:1;pointer-events:none;transform-origin:top center;animation:sway 7s ease-in-out infinite}
-.xmas-orn svg{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.xmas-orn svg{display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+@media(max-width:600px){.xmas-orn--in{display:none}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+.xmas-sprig{display:block;margin:0 0 10px;transform-origin:left center;animation:sprigSway 7s ease-in-out infinite}
+footer .xmas-sprig{margin:0 auto 14px;transform-origin:center}
+@keyframes sprigSway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+
+.navidad .plank{position:relative;overflow:hidden}
+.navidad .plank::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle, #ff5252 0 2.1px, transparent 2.7px),
+    radial-gradient(circle, #ffd166 0 2.1px, transparent 2.7px),
+    radial-gradient(circle, #59d98e 0 2.1px, transparent 2.7px),
+    radial-gradient(circle, #6cb8ff 0 2.1px, transparent 2.7px);
+  background-size:60px 100%;background-repeat:repeat-x;
+  background-position:2px center,17px center,32px center,47px center;
+  filter:drop-shadow(0 0 5px rgba(255,190,120,.55));
+  animation:plankTwinkle 2.8s ease-in-out infinite;
+}
+@keyframes plankTwinkle{0%,100%{opacity:.5}50%{opacity:1}}
+.navidad .tabbar{box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,140,80,.18),0 0 26px rgba(255,90,90,.14)}
+#xmasCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 
 /* ---------- movimiento ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -966,12 +985,18 @@ function garland(){
     for(let x=0;x<=W;x+=8){ const y = yAt(x); bd += (x?"L":"M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
     base.setAttribute("d", bd); base.setAttribute("class", "pine-base");
     pine.appendChild(base);
-    for(let x=0;x<=W;x+=5){
-      const y = yAt(x), h = 5 + 4*Math.abs(Math.sin(x*0.7));
-      for(let k=-1;k<=1;k++){
+    const greens = ["#2f6b3a","#3d8450","#24512c","#356f41"];
+    for(let x=0;x<=W;x+=4){
+      const y = yAt(x);
+      for(let k=0;k<4;k++){
+        const ang = -0.95 + k*0.63 + Math.sin(x*0.31 + k)*0.22;
+        const len = 4.5 + 5.5*Math.abs(Math.sin(x*0.19 + k*1.7));
         const p = document.createElementNS(NS, "path");
-        p.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)} l${(k*3.4).toFixed(1)} ${(h*(k?0.8:1.2)).toFixed(1)}`);
+        p.setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.sin(ang)*len).toFixed(1)} ${(Math.cos(ang)*len*1.3).toFixed(1)}`);
         p.setAttribute("class", "needle");
+        p.setAttribute("stroke", greens[(k + Math.round(x/4)) % 4]);
+        p.setAttribute("stroke-width", (1.7 + (k%2)*0.6).toFixed(1));
+        p.setAttribute("opacity", (0.7 + 0.3*Math.abs(Math.sin(x*0.11))).toFixed(2));
         pine.appendChild(p);
       }
     }
@@ -982,40 +1007,172 @@ function garland(){
   for(let i=0;i<=n;i++){ const x = W*i/n, y = yAt(x); d += (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
   wire.setAttribute("d", d); wire.setAttribute("class", "wire");
   svg.appendChild(wire);
+  const PAL = ["#ff5252","#ffd166","#59d98e","#6cb8ff"];
   for(let i=0;i<n;i++){
     const x = W*(i+0.5)/n, y = yAt(x) + 7;
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("class", "bulb");
-    c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
-    c.setAttribute("r", (2.5 + (i%3)*0.55).toFixed(2));
-    c.style.animationDelay = (i*0.17).toFixed(2)+"s";
-    svg.appendChild(c);
+    const r = 2.5 + (i%3)*0.55;
+    if(CONFIG.navidad){
+      const col = PAL[i % PAL.length];
+      const halo = document.createElementNS(NS, "circle");
+      halo.setAttribute("class", "bulb-halo");
+      halo.setAttribute("cx", x.toFixed(1)); halo.setAttribute("cy", y.toFixed(1));
+      halo.setAttribute("r", (r*3.6).toFixed(1));
+      halo.style.fill = col;
+      svg.appendChild(halo);
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("class", "bulb");
+      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", r.toFixed(2));
+      c.style.fill = col;
+      c.style.filter = `drop-shadow(0 0 7px ${col})`;
+      c.style.animationDelay = (i*0.13).toFixed(2)+"s";
+      svg.appendChild(c);
+    } else {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("class", "bulb");
+      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", r.toFixed(2));
+      c.style.animationDelay = (i*0.17).toFixed(2)+"s";
+      svg.appendChild(c);
+    }
   }
 }
 garland();
 addEventListener("resize", ()=>{ clearTimeout(window.__gl); window.__gl = setTimeout(garland, 120); });
 
 /* --- adornos navideños (se van con CONFIG.navidad = false) --- */
-function navidad(){
-  const hero = $("#inicio");
-  if(!CONFIG.navidad || !hero || hero.querySelector(".xmas-orn")) return;
-  const orn = (css, html, delay) => {
-    const d = document.createElement("div");
-    d.className = "xmas-orn";
-    d.setAttribute("aria-hidden", "true");
-    d.style.cssText = css + ";animation-delay:" + delay + "s";
-    d.innerHTML = html;
-    hero.appendChild(d);
+function xmasSparkles(){
+  if(!CONFIG.navidad || document.getElementById("xmasCanvas")) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas");
+  cv.id = "xmasCanvas"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const PAL = ["#ffd166","#ff8a8a","#7ce3a4","#8cc8ff","#fff3d6"];
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  let W = 0, H = 0, ps = [];
+  const spawn = init => ({
+    x: Math.random()*W, y: init ? Math.random()*H : -30,
+    r: Math.random() < .3 ? rnd(3,5.5) : rnd(1,2.4),
+    vy: rnd(6,20), ph: Math.random()*6.28, amp: rnd(8,26), tw: rnd(.5,1.6),
+    c: PAL[(Math.random()*PAL.length)|0], star: Math.random() < .35
+  });
+  const resize = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ps = Array.from({length: Math.round(Math.min(46, Math.max(20, W/34)))}, () => spawn(true));
   };
-  const bauble = (len, color) => `<svg width="26" height="${len+26}" viewBox="0 0 26 ${len+26}" aria-hidden="true">
-    <line x1="13" y1="0" x2="13" y2="${len}" stroke="rgba(255,200,140,.45)" stroke-width="1"/>
-    <rect x="10.5" y="${len-3}" width="5" height="5" rx="1.5" fill="#d8c39a"/>
-    <circle cx="13" cy="${len+12}" r="10" fill="${color}"/>
-    <circle cx="9.5" cy="${len+8}" r="3.2" fill="rgba(255,255,255,.5)"/></svg>`;
-  orn("left:4.5%", bauble(52, "#c62828"), 0);
-  orn("left:17%", bauble(58, "#c9a227"), 1.2);
-  orn("right:17%", bauble(64, "#c9a227"), 2.4);
-  orn("right:5%", bauble(78, "#c62828"), 3.1);
+  resize();
+  addEventListener("resize", resize);
+  let t = 0;
+  const frame = ts => {
+    requestAnimationFrame(frame);
+    if(document.hidden) return;
+    t = ts/1000;
+    ctx.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.y += p.vy/60;
+      if(p.y > H + 30) Object.assign(p, spawn(false));
+      const x = p.x + Math.sin(t*.8 + p.ph)*p.amp;
+      const a = .35 + .65*Math.abs(Math.sin(t*p.tw + p.ph));
+      if(p.star){
+        const g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r*3.2);
+        g.addColorStop(0, "rgba(255,255,255,.95)");
+        g.addColorStop(.35, p.c);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = a*.55; ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, p.y, p.r*3.2, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = a; ctx.fillStyle = "rgba(255,255,255,.95)";
+        ctx.beginPath();
+        ctx.moveTo(x, p.y-p.r*1.6); ctx.lineTo(x+p.r*.42, p.y); ctx.lineTo(x, p.y+p.r*1.6); ctx.lineTo(x-p.r*.42, p.y);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x-p.r*1.6, p.y); ctx.lineTo(x, p.y+p.r*.42); ctx.lineTo(x+p.r*1.6, p.y); ctx.lineTo(x, p.y-p.r*.42);
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.globalAlpha = a*.5; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  requestAnimationFrame(frame);
+}
+
+function navidad(){
+  if(!CONFIG.navidad) return;
+
+  const hero = $("#inicio");
+  if(hero && !hero.querySelector(".xmas-orn")){
+    let uid = 0;
+    const ball = (len, dia, c1, c2) => {
+      const id = "xg" + (++uid), r = dia/2, cy = len + r + 4, w = dia + 10, h = cy + r + 6, cx = w/2;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+        <defs><radialGradient id="${id}" cx="34%" cy="28%" r="80%">
+          <stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="#2b0c0c"/>
+        </radialGradient></defs>
+        <line x1="${cx}" y1="0" x2="${cx}" y2="${cy-r}" stroke="rgba(255,205,150,.5)" stroke-width="1.1"/>
+        <rect x="${cx-3}" y="${cy-r-4.5}" width="6" height="5" rx="1.6" fill="#e3caa0"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/>
+        <ellipse cx="${cx-r*.34}" cy="${cy-r*.44}" rx="${r*.32}" ry="${r*.22}" fill="rgba(255,255,255,.6)"/>
+        <ellipse cx="${cx+r*.3}" cy="${cy+r*.35}" rx="${r*.22}" ry="${r*.14}" fill="rgba(255,255,255,.18)"/>
+      </svg>`;
+    };
+    const orn = (css, html, delay, dur, extra) => {
+      const d = document.createElement("div");
+      d.className = "xmas-orn" + (extra ? " " + extra : "");
+      d.setAttribute("aria-hidden", "true");
+      d.style.cssText = `${css};animation-delay:${delay}s;animation-duration:${dur}s`;
+      d.innerHTML = html;
+      hero.appendChild(d);
+    };
+    orn("left:3%",   ball(46, 24, "#ff9b9b", "#b71c1c"), 0,   7.2);
+    orn("left:12%",  ball(88, 30, "#ffe9a8", "#c9a227"), 1.4, 8.4);
+    orn("left:20%",  ball(34, 18, "#b9f5cf", "#2e7d4f"), 2.6, 6.4, "xmas-orn--in");
+    orn("right:20%", ball(40, 20, "#bfe3ff", "#2f5d8a"), 3.4, 7.8, "xmas-orn--in");
+    orn("right:12%", ball(78, 28, "#ff9b9b", "#b71c1c"), 1.9, 8.8);
+    orn("right:3%",  ball(56, 22, "#ffe9a8", "#c9a227"), 4.2, 6.8);
+  }
+
+  const sprig = `<svg width="88" height="34" viewBox="0 0 88 34" aria-hidden="true">
+    <path d="M2 25 C 24 11, 52 8, 86 13" fill="none" stroke="#1f4a29" stroke-width="2.6" stroke-linecap="round"/>
+    <g stroke-linecap="round">
+      <path d="M10 23 l-5 7" stroke="#2f6b3a" stroke-width="1.8"/><path d="M15 21 l-3 8" stroke="#3d8450" stroke-width="1.7"/>
+      <path d="M20 19 l-1 9" stroke="#2f6b3a" stroke-width="1.9"/><path d="M25 17 l0 9" stroke="#3d8450" stroke-width="1.7"/>
+      <path d="M31 15 l2 9" stroke="#2f6b3a" stroke-width="1.8"/><path d="M37 14 l3 8" stroke="#356f41" stroke-width="1.7"/>
+      <path d="M43 13 l4 8" stroke="#3d8450" stroke-width="1.8"/><path d="M49 13 l5 7" stroke="#2f6b3a" stroke-width="1.7"/>
+      <path d="M55 13 l6 6" stroke="#356f41" stroke-width="1.8"/><path d="M61 13 l6 5" stroke="#3d8450" stroke-width="1.7"/>
+      <path d="M67 13 l7 4" stroke="#2f6b3a" stroke-width="1.7"/><path d="M73 13 l8 3" stroke="#356f41" stroke-width="1.6"/>
+      <path d="M22 18 l-6 -6" stroke="#3d8450" stroke-width="1.5"/><path d="M32 15 l-5 -7" stroke="#2f6b3a" stroke-width="1.6"/>
+      <path d="M42 13 l-4 -7" stroke="#3d8450" stroke-width="1.5"/><path d="M52 13 l-2 -7" stroke="#356f41" stroke-width="1.6"/>
+      <path d="M62 13 l0 -6" stroke="#2f6b3a" stroke-width="1.5"/><path d="M71 13 l2 -5" stroke="#3d8450" stroke-width="1.4"/>
+    </g>
+    <circle cx="34" cy="28" r="3.6" fill="#c62828"/><circle cx="32.8" cy="26.8" r="1.2" fill="rgba(255,255,255,.6)"/>
+    <circle cx="56" cy="30" r="3.2" fill="#c9a227"/><circle cx="55" cy="29" r="1.1" fill="rgba(255,255,255,.6)"/>
+  </svg>`;
+  $$(".section__head").forEach((h, i) => {
+    if(h.querySelector(".xmas-sprig")) return;
+    const d = document.createElement("div");
+    d.className = "xmas-sprig";
+    d.setAttribute("aria-hidden", "true");
+    d.style.animationDelay = (i*0.9) + "s";
+    d.innerHTML = sprig;
+    h.prepend(d);
+  });
+  const foot = document.querySelector("footer");
+  if(foot && !foot.querySelector(".xmas-sprig")){
+    const d = document.createElement("div");
+    d.className = "xmas-sprig";
+    d.setAttribute("aria-hidden", "true");
+    d.style.cssText = "width:88px;margin:0 auto 14px";
+    d.innerHTML = sprig;
+    foot.prepend(d);
+  }
+
+  xmasSparkles();
 }
 navidad();
 
