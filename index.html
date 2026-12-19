@@ -89,8 +89,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #fireflies{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
 
 .hero__content{position:relative;z-index:2;text-align:center;max-width:560px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}
-.logo{width:172px;height:172px;filter:drop-shadow(0 0 26px rgba(255,106,26,.5))}
+.logo{width:246px;height:246px;filter:drop-shadow(0 0 26px rgba(255,106,26,.5))}
 .logo .pulse{animation:logoPulse 4.5s ease-in-out infinite;transform-origin:center}
 @keyframes logoPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand__name{
@@ -499,15 +500,15 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 
 /* pantallas bajas: todo entra sin taparse */
 @media(max-height:830px){
-  .hero{padding-bottom:124px}
-  .logo{width:132px;height:132px}
+  .hero{padding-bottom:136px}
+  .logo{width:196px;height:196px}
   h1{font-size:clamp(2.2rem,8.6vw,2.9rem)}
-  .tagline{font-size:1rem;margin:10px 0 20px}
-  .brand{margin-bottom:18px}
+  .tagline{font-size:1rem;margin:8px 0 16px}
+  .brand{margin-bottom:14px}
   .brand__name{font-size:10px;letter-spacing:.3em}
   .hero__cta{gap:9px}
   .btn{padding:14px 20px;font-size:1.02rem;gap:7px}
-  .socials{margin-top:18px;gap:12px}
+  .socials{margin-top:14px;gap:12px}
   .soc{width:50px;height:50px}
   .soc svg{width:24px;height:24px}
   .hero__hint{display:none}
@@ -515,14 +516,14 @@ h1{animation:rise .95s var(--ease) .22s both, neonBreath 6s ease-in-out 1.4s inf
 
 /* teléfonos chicos y bajos (SE, 320x568) */
 @media(max-height:660px){
-  .hero{padding-bottom:104px}
-  .logo{width:92px;height:92px}
+  .hero{padding-bottom:118px}
+  .logo{width:140px;height:140px}
   h1{font-size:clamp(1.7rem,7vw,2.1rem)}
-  .tagline{font-size:.9rem;line-height:1.35;margin:8px 0 12px}
-  .brand{margin-bottom:10px;gap:6px}
+  .tagline{font-size:.9rem;line-height:1.35;margin:6px 0 10px}
+  .brand{margin-bottom:8px;gap:6px}
   .brand__name{font-size:9px;letter-spacing:.3em}
   .btn{padding:12px 16px;font-size:.96rem}
-  .socials{margin-top:10px;gap:10px}
+  .socials{margin-top:6px;gap:10px}
   .soc{width:44px;height:44px}
   .soc svg{width:21px;height:21px}
 }
@@ -594,12 +595,12 @@ footer .treeline{margin-bottom:-6px}
     <div class="brand">
       <div class="logo-wrap">
       <span class="logo-ring"></span><span class="logo-ring"></span><span class="logo-ring"></span>
-      <img class="logo" src="img/logo.png" alt="Media Naranja" width="172" height="172" decoding="async">
+      <img class="logo" src="img/logo.png" alt="Media Naranja" width="246" height="246" decoding="async">
       </div>
       <span class="brand__name">Multiespacio · San Luis</span>
     </div>
 
-    <h1>Media <em>Naranja</em></h1>
+    <h1 class="sr-only">Media Naranja · Multiespacio para eventos en San Luis</h1>
     <p class="tagline">Un lugar donde los encuentros, las celebraciones y los buenos momentos se hacen especiales.</p>
 
     <div class="hero__cta">
@@ -624,7 +625,7 @@ footer .treeline{margin-bottom:-6px}
 </header>
 
 <div class="marquee" aria-hidden="true">
-  <div class="marquee__track"><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b><span>Tragos de autor</span><b>✦</b><span>Campo y noche</span><b>✦</b><span>Media Naranja</span><b>✦</b></div>
+  <div class="marquee__track"><span>Bodas bajo los árboles</span><b>✦</b><span>Quince años</span><b>✦</b><span>Cumpleaños</span><b>✦</b><span>Salón, pileta y jardín</span><b>✦</b><span>Bodas bajo los árboles</span><b>✦</b><span>Quince años</span><b>✦</b><span>Cumpleaños</span><b>✦</b><span>Salón, pileta y jardín</span><b>✦</b><span>Bodas bajo los árboles</span><b>✦</b><span>Quince años</span><b>✦</b><span>Cumpleaños</span><b>✦</b><span>Salón, pileta y jardín</span><b>✦</b></div>
 </div>
 
 <main>
@@ -687,7 +688,7 @@ footer .treeline{margin-bottom:-6px}
 
 <footer>
   <svg class="treeline" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V64l22-18 20 22 18-30 22 26 20-20 24 28 18-24 22 20 20-26 22 24 20-18 24 26 18-22 22 24 20-20 22 26 20-22 22 24 18-18 22 22 20-24 22 26 18-20 22 22 20-18 24 26 18-22 22 24 20-20 22 24 20-26 22 22 18-18 24 24 20-22 22 26 20-20 22 22 18-16 22 20 20-24 22 22 18-18 24 24 20-20 22 26 20-22 22 20 18-18 22 24 20-20 22 22V90Z"/></svg>
-  <p><strong>Media Naranja</strong> · Multiespacio<br>Tragos con identidad de campo.</p>
+  <p><strong>Media Naranja</strong> · Multiespacio<br>Eventos con identidad de campo.</p>
 </footer>
 
 <nav class="tabbar" aria-label="Navegación principal">
